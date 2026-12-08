@@ -1,3 +1,4 @@
+import { FIGS } from './figs.js';
 // Guias de consulta rápida (texto próprio, resumido). RASCUNHO PARA ESTUDO: revisar com preceptor e protocolos locais.
 // Cada guia: id, titulo, grupo, ref, secoes [{h, html}] ; procedimentos têm material[] (checklist), passos[], complicacoes.
 
@@ -93,6 +94,8 @@ export const GUIDES = [
   // =================== PROCEDIMENTOS ===================
   {
     id: 'proc-iot', grupo: 'Procedimentos', titulo: 'Intubação orotraqueal (sequência rápida)',
+    figuras: [{ k: 'iotPosicao', leg: 'Posição olfativa ("sniffing"): o meato acústico externo fica na mesma altura da fúrcula esternal. No obeso, use rampa até alinhar.' },
+      { k: 'iotLaringe', leg: 'O que você deve ver na laringoscopia: epiglote em cima, pregas vocais brancas em "V" e aritenoides atrás. O tubo passa pelo meio do V.' }],
     ref: 'Diretriz de Via Aérea no Paciente Crítico (Difficult Airway Society, 2018); ABRAMEDE/AMIB.',
     material: ['Monitor (ECG, PA, SpO2) e capnógrafo', 'Oxigênio, bolsa-válvula-máscara com reservatório e PEEP', 'Aspirador ligado com sonda rígida (Yankauer)',
       'Laringoscópio testado: lâminas curvas 3 e 4 (ou videolaringoscópio)', 'Tubos 7,0 / 7,5 / 8,0 (e um menor), cuff testado', 'Fio-guia e bougie',
@@ -107,6 +110,9 @@ export const GUIDES = [
   },
   {
     id: 'proc-cvc', grupo: 'Procedimentos', titulo: 'Acesso venoso central guiado por ultrassom',
+    figuras: [{ k: 'cvcSedillot', leg: 'Referência anatômica da jugular interna D: ápice do triângulo entre as cabeças do ECM e a clavícula, lateral ao pulso carotídeo. Com US, a referência é a imagem.' },
+      { k: 'cvcUS', leg: 'No US, a veia é oval, de parede fina e colaba com leve compressão. A artéria é redonda, de parede espessa, pulsátil e não colaba. Marcador do probe voltado para a direita do paciente (lado esquerdo da tela).' },
+      { k: 'seldinger', leg: 'Técnica de Seldinger: nunca solte o fio-guia, e dilate só o trajeto até a veia.' }],
     ref: 'ANVISA: Medidas de Prevenção de Infecção Relacionada à Assistência à Saúde (2017); ASA 2020 (acesso venoso central).',
     material: ['Ultrassom com transdutor linear e capa estéril com gel estéril', 'Kit de cateter (duplo ou triplo lúmen) com fio-guia e dilatador', 'Clorexidina alcoólica 0,5–2%',
       'Gorro, máscara, avental estéril e luvas estéreis', 'Campos estéreis grandes (barreira máxima)', 'Lidocaína 1–2% sem vasoconstritor, agulha e seringa',
@@ -181,6 +187,7 @@ export function renderGuide(main, esc, id) {
   let html = isProc ? `<a class="back" href="#/procedimentos">‹ Procedimentos</a>` : `<a class="back" href="#/estudo">‹ Guias</a>`;
   if (g.material) html += `<section class="card"><div class="row between"><h3>Checklist de material</h3><button class="mini" id="reset">limpar</button></div>
     <ul class="checklist">${g.material.map((m, i) => `<li><label class="check"><input type="checkbox" data-i="${i}" ${saved.includes(i) ? 'checked' : ''}> ${esc(m)}</label></li>`).join('')}</ul></section>`;
+  if (g.figuras) html += `<section class="card"><h3>Ilustrações</h3>${g.figuras.map(f => `<figure class="fig">${FIGS[f.k] || ''}<figcaption>${esc(f.leg)}</figcaption></figure>`).join('')}<p class="muted small">Ilustrações esquemáticas do app, fora de escala.</p></section>`;
   if (g.passos) html += `<section class="card"><h3>Passo a passo</h3><ol class="steps">${g.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></section>`;
   if (g.complicacoes) html += `<section class="card"><h3>Complicações e cuidados</h3><p>${esc(g.complicacoes)}</p></section>`;
   if (g.secoes) html += g.secoes.map(s => `<section class="card guide"><h3>${esc(s.h)}</h3>${s.html}</section>`).join('');
