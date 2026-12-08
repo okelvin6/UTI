@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet. Mude VERSION a cada atualização.
-const VERSION = 'v4-2026-12-08';
-const FILES = ['./', './index.html', './styles.css', './app.js', './db.js', './meds-data.js', './calc.js', './manifest.webmanifest',
+const VERSION = 'v5-2026-12-08';
+const FILES = ['./', './index.html', './styles.css', './app.js', './db.js', './meds-data.js', './calc.js', './guides.js', './icons.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

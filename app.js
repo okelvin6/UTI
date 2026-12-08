@@ -1,6 +1,15 @@
 import * as db from './db.js';
 import { MEDS } from './meds-data.js';
-import { renderCalcList, renderCalc, catButtons, CATS } from './calc.js';
+import { renderCalcList, renderCalc, catButtons, CATS, catOf } from './calc.js';
+import { renderGuideList, renderGuide } from './guides.js';
+import { ICONS } from './icons.js';
+
+const NAV = [
+  ['#/', 'home', 'home', 'Hoje'], ['#/pacientes', 'pacientes', 'bed', 'Pacientes'], ['#/agenda', 'agenda', 'calendar', 'Agenda'],
+  ...CATS.map(c => [`#/calc?c=${c.id}`, c.id, c.icon, c.curto]),
+  ['#/medicamentos', 'meds', 'pill', 'Remédios'], ['#/estudo', 'estudo', 'book', 'Guias'], ['#/ajustes', 'ajustes', 'shield', 'Backup'],
+];
+document.getElementById('nav').innerHTML = NAV.map(([h, r, i, l]) => `<a href="${h}" data-r="${r}"><span class="ic">${ICONS[i]}</span>${l}</a>`).join('');
 
 const $ = s => document.querySelector(s);
 const main = () => $('#main');
@@ -113,7 +122,6 @@ const routes = {
         <p class="muted">${evolvedToday.size} de ${patients.length} pacientes evoluídos hoje.</p>
         <div class="row"><a class="btn" href="#/pacientes/novo">+ Paciente</a><a class="btn ghost" href="#/plantao/novo?date=${d}">+ Plantão de hoje</a></div>
       </section>
-      ${catButtons(esc)}
       <section class="card"><h3>Pacientes ativos</h3>
         ${patients.length ? `<ul class="list">${patients.map(p => `
           <li><a href="#/paciente/${p.id}"><b>Leito ${esc(p.leito)}</b> · ${esc(p.iniciais)} <span class="muted">${esc(p.hd || '')}</span></a>
@@ -255,6 +263,7 @@ const routes = {
         <p class="muted">${esc(m.classe)} · ${esc(m.grupo)}</p>
         <dl><dt>Função</dt><dd>${esc(m.funcao)}</dd><dt>Indicação</dt><dd>${esc(m.indicacao)}</dd>
         <dt>Apresentação</dt><dd>${esc(m.apresentacao)}</dd><dt>Posologia / dose</dt><dd>${esc(m.posologia)}</dd>
+        ${m.diluicao ? `<dt>Diluição usual</dt><dd>${esc(m.diluicao)}</dd>` : ''}
         ${m.aliases.length ? `<dt>Outros nomes</dt><dd>${esc(m.aliases.join(', '))}</dd>` : ''}</dl>
         <p class="warnbox">Rascunho para estudo. Confira com a bula e o protocolo do hospital.</p>
       </section>` : `<section class="card"><p>Este medicamento apareceu nas suas evoluções mas ainda não tem ficha. Ele entra na próxima atualização do conteúdo.</p></section>`;
@@ -262,21 +271,22 @@ const routes = {
   },
 
   async calc(id) {
-    activeNav('calc');
     if (!id) {
       const c = new URLSearchParams(location.hash.split('?')[1]).get('c');
       const cat = CATS.find(x => x.id === c);
+      activeNav(cat ? cat.id : '');
       setTitle(cat ? cat.nome : 'Calculadoras'); renderCalcList(main(), esc, c);
-      if (cat) main().insertAdjacentHTML('afterbegin', '<a class="back" href="#/calc">‹ Calculadoras</a>');
       return;
     }
+    activeNav(catOf(id)?.id);
     const c = renderCalc(main(), esc, id); setTitle(c ? c.nome : 'Calculadora');
   },
 
   async estudo() {
-    setTitle('Estudo'); activeNav('estudo');
-    main().innerHTML = `<section class="card"><h3>Em construção</h3>
-      <p>Próximas etapas: calculadoras, ventilação mecânica, procedimentos com checklist, caderno de estudos, exames, RX, TC e POCUS.</p></section>`;
+    setTitle('Guias'); activeNav('estudo'); renderGuideList(main(), esc);
+  },
+  async guia(id) {
+    activeNav('estudo'); const g = renderGuide(main(), esc, id); setTitle(g ? g.titulo : 'Guia');
   },
 
   async ajustes() {

@@ -1,3 +1,4 @@
+import { ICONS } from './icons.js';
 // Calculadoras de UTI (adulto). Fórmulas com referência. Conferir antes de decisão clínica.
 const n = v => (v === '' || v == null || isNaN(+v)) ? null : +v;
 const r = (x, d = 1) => x == null || !isFinite(x) ? '–' : (+x).toLocaleString('pt-BR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
@@ -12,9 +13,10 @@ const DVA = {
   nora: { nome: 'Noradrenalina', massa: 16000, vol: 250, un: 'mcg/kg/min', dil: '4 amp (16 mg) + 234 mL SG5% = 250 mL' },
   adre: { nome: 'Adrenalina', massa: 16000, vol: 250, un: 'mcg/kg/min', dil: '16 mg em 250 mL' },
   vaso: { nome: 'Vasopressina', massa: 20, vol: 100, un: 'UI/min', dil: '1 amp (20 UI) + 100 mL SF' },
+  dopa: { nome: 'Dopamina', massa: 250000, vol: 250, un: 'mcg/kg/min', dil: '5 amp (250 mg) + 200 mL SG5% = 250 mL' },
   dobuta: { nome: 'Dobutamina', massa: 250000, vol: 250, un: 'mcg/kg/min', dil: '1 amp (250 mg) + 230 mL SF/SG = 250 mL' },
-  nipride: { nome: 'Nitroprussiato', massa: 50000, vol: 250, un: 'mcg/kg/min', dil: '1 fr (50 mg) + 248 mL SG5%' },
-  tridil: { nome: 'Nitroglicerina', massa: 50000, vol: 250, un: 'mcg/min', dil: '1 amp (50 mg) + 240 mL SG5%' },
+  nipride: { nome: 'Nipride (nitroprussiato)', massa: 50000, vol: 250, un: 'mcg/kg/min', dil: '1 fr (50 mg) + 248 mL SG5%' },
+  tridil: { nome: 'Tridil (nitroglicerina)', massa: 50000, vol: 250, un: 'mcg/min', dil: '1 amp (50 mg) + 240 mL SG5%' },
   fenta: { nome: 'Fentanil', massa: 2500, vol: 50, un: 'mcg/kg/h', dil: 'puro 50 mcg/mL (ex.: 50 mL)' },
   mida: { nome: 'Midazolam', massa: 150000, vol: 150, un: 'mg/kg/h', dil: '150 mg em 150 mL (1 mg/mL)' },
   propofol: { nome: 'Propofol 1%', massa: 10000, vol: 1, un: 'mg/kg/h', dil: 'puro 10 mg/mL' },
@@ -311,9 +313,9 @@ export const CALCS = [
 
 // ---------- Categorias (botões) ----------
 export const CATS = [
-  { id: 'escores', icon: '📊', nome: 'Índices, escores e TFG', ids: ['sofa2', 'glasgow', 'rass', 'pam', 'tfg', 'nutri'] },
-  { id: 'drogas', icon: '💉', nome: 'Drogas e diluições', ids: ['dva', 'dose', 'gotas'] },
-  { id: 'vm', icon: '🫁', nome: 'VM, gasometria, balanço hídrico e eletrólitos', ids: ['pbw', 'mecanica', 'pf', 'ag', 'bh', 'na', 'ca', 'osm'] },
+  { id: 'escores', icon: 'gauge', curto: 'Escores', nome: 'Índices, escores e TFG', ids: ['sofa2', 'glasgow', 'rass', 'pam', 'tfg', 'nutri'] },
+  { id: 'drogas', icon: 'syringe', curto: 'Drogas', nome: 'Drogas e diluições', ids: ['dva', 'dose', 'gotas'] },
+  { id: 'vm', icon: 'lungs', curto: 'VM e gaso', nome: 'VM, gasometria, balanço hídrico e eletrólitos', ids: ['pbw', 'mecanica', 'pf', 'ag', 'bh', 'na', 'ca', 'osm'] },
 ];
 export const catOf = id => CATS.find(c => c.ids.includes(id));
 
@@ -321,7 +323,7 @@ export const catOf = id => CATS.find(c => c.ids.includes(id));
 const KEY = 'calc-shared';
 const shared = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 
-export const catButtons = esc => `<div class="catbtns">${CATS.map(c => `<a class="catbtn" href="#/calc?c=${c.id}"><span>${c.icon}</span>${esc(c.nome)}</a>`).join('')}</div>`;
+export const catButtons = esc => `<div class="catbtns">${CATS.map(c => `<a class="catbtn" href="#/calc?c=${c.id}"><span class="ic">${ICONS[c.icon]}</span>${esc(c.nome)}</a>`).join('')}</div>`;
 
 export function renderCalcList(main, esc, catId) {
   const cat = CATS.find(c => c.id === catId);
