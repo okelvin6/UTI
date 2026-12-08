@@ -237,15 +237,32 @@ export const CALCS = [
 
   // ---------------- Renal ----------------
   {
-    id: 'tfg', nome: 'Função renal: CKD-EPI 2021 e Cockcroft-Gault', grupo: 'Função renal',
-    ref: 'Inker LA et al. NEJM 2021 (CKD-EPI sem raça). Cockcroft DW, Gault MH 1976. Fórmulas pressupõem creatinina estável: na LRA superestimam a função.',
-    fields: [sexo, { id: 'idade', label: 'Idade', unit: 'anos' }, peso, { id: 'cr', label: 'Creatinina', unit: 'mg/dL' }],
+    id: 'tfg', nome: 'TFG e estágio da DRC (CKD-EPI 2021, Cockcroft-Gault, KDIGO)', grupo: 'Função renal',
+    ref: 'Inker LA et al. NEJM 2021 (CKD-EPI sem raça). KDIGO 2024 Clinical Practice Guideline for CKD (Kidney Int 2024). KDIGO 2012 AKI. Cockcroft DW, Gault MH 1976. Fórmulas pressupõem creatinina estável: na LRA superestimam a função.',
+    fields: [sexo, { id: 'idade', label: 'Idade', unit: 'anos' }, peso, { id: 'cr', label: 'Creatinina', unit: 'mg/dL' },
+      { id: 'rac', label: 'Albuminúria: relação albumina/creatinina (opcional)', unit: 'mg/g' },
+      { id: 'crb', label: 'Creatinina basal, para checar LRA (opcional)', unit: 'mg/dL' }],
     compute(v) {
-      const cr = n(v.cr), id = n(v.idade), kg = n(v.peso); if (!cr || !id) return need;
+      const cr = n(v.cr), id = n(v.idade), kg = n(v.peso), rac = n(v.rac), crb = n(v.crb); if (!cr || !id) return need;
       const F = v.sexo === 'F', k = F ? 0.7 : 0.9, a = F ? -0.241 : -0.302;
       const e = 142 * Math.pow(Math.min(cr / k, 1), a) * Math.pow(Math.max(cr / k, 1), -1.2) * Math.pow(0.9938, id) * (F ? 1.012 : 1);
-      let h = out('TFG (CKD-EPI 2021)', r(e, 0) + ' mL/min/1,73m²', e < 30 ? 'Ajustar doses de fármacos de eliminação renal' : '', e < 30 ? 'warn' : '');
+      const G = e >= 90 ? ['G1', 'Normal ou alta'] : e >= 60 ? ['G2', 'Levemente diminuída'] : e >= 45 ? ['G3a', 'Leve a moderadamente diminuída'] : e >= 30 ? ['G3b', 'Moderada a gravemente diminuída'] : e >= 15 ? ['G4', 'Gravemente diminuída'] : ['G5', 'Falência renal'];
+      const gi = ['G1', 'G2', 'G3a', 'G3b', 'G4', 'G5'].indexOf(G[0]);
+      let h = out('TFG (CKD-EPI 2021)', r(e, 0) + ' mL/min/1,73m²', `Categoria ${G[0]}: ${G[1]}` + (gi >= 4 ? '. Ajustar doses de fármacos de eliminação renal.' : ''), gi >= 4 ? 'bad' : gi >= 2 ? 'warn' : '');
+      if (rac != null) {
+        const A = rac < 30 ? 0 : rac <= 300 ? 1 : 2;
+        const risco = [[0, 1, 2], [0, 1, 2], [1, 2, 3], [2, 3, 3], [3, 3, 3], [3, 3, 3]][gi][A];
+        const rn = ['Baixo', 'Moderado', 'Alto', 'Muito alto'][risco];
+        h += out('Estágio KDIGO', `${G[0]}A${A + 1}`, `A${A + 1} = ${['normal a levemente aumentada (< 30 mg/g)', 'moderadamente aumentada (30–300 mg/g)', 'gravemente aumentada (> 300 mg/g)'][A]}. Risco de progressão e eventos: ${rn}.`, risco >= 3 ? 'bad' : risco >= 1 ? 'warn' : '');
+      }
+      if (gi <= 1 && rac == null) h += `<p class="muted">G1 e G2 só são DRC se houver marcador de lesão renal (albuminúria, sedimento, imagem, biópsia) por mais de 3 meses.</p>`;
       if (kg) h += out('ClCr (Cockcroft-Gault)', r((140 - id) * kg / (72 * cr) * (F ? 0.85 : 1), 0) + ' mL/min', 'Muitas bulas usam esta para ajuste de dose');
+      if (crb) {
+        const x = cr / crb, d = cr - crb;
+        const st = (x >= 3 || cr >= 4) ? 3 : x >= 2 ? 2 : (x >= 1.5 || d >= 0.3) ? 1 : 0;
+        h += out('LRA pela creatinina (KDIGO)', st ? 'Estágio ' + st : 'Sem critério', `Creatinina ${r(x, 1)}× a basal (${d >= 0 ? '+' : ''}${r(d, 2)} mg/dL). Diurese e TRS também estadiam.`, st >= 2 ? 'bad' : st ? 'warn' : '');
+        if (st) h += `<p class="muted">Com LRA a creatinina não está estável e a TFG estimada acima superestima a função real.</p>`;
+      }
       return h;
     },
   },
@@ -311,9 +328,65 @@ export const CALCS = [
   },
 ];
 
+
+// ---------- Textos "Sobre" (o que é, como usar, como interpretar) ----------
+const INFO = {
+  sofa2: `<p><b>O que é.</b> Escore de disfunção orgânica. O SOFA-2 (2025) atualiza o SOFA de 1996: seis sistemas (cérebro, respiratório, cardiovascular, fígado, rim e hemostasia), cada um de 0 a 4, total de 0 a 24. Mudou nomes, cortes e passou a contar CNAF/VNI, ECMO, TRS e medicação para delirium.</p>
+  <p><b>Como pontuar.</b> Use o pior valor de cada sistema nas últimas 24 h. No paciente sedado, use o último Glasgow antes da sedação. Sem disfunção crônica conhecida, assume-se basal 0.</p>
+  <p><b>Interpretação.</b></p><ul>
+  <li>Infecção suspeita + aumento agudo de 2 ou mais pontos em relação à basal = <b>sepse</b> (Sepsis-3).</li>
+  <li>Quanto maior o escore, maior a mortalidade. O mais útil é a tendência: escore que sobe nas primeiras 48–72 h indica pior prognóstico do que escore que cai.</li>
+  <li>Serve para descrever gravidade e acompanhar evolução. Não deve ser usado sozinho para decidir limitação de suporte.</li></ul>`,
+  glasgow: `<p><b>O que é.</b> Avalia o nível de consciência por três respostas: abertura ocular (1–4), verbal (1–5) e motora (1–6). Total de 3 a 15.</p>
+  <p><b>Como aplicar.</b> Observe primeiro o espontâneo. Depois estimule com a voz e, se preciso, com pressão (leito ungueal, trapézio ou incisura supraorbital). Vale a <b>melhor</b> resposta motora. Registre por componentes (ex.: AO3 RV4 RM6 = 13). Intubado ou com edema palpebral: marque NT no item e não some.</p>
+  <p><b>Interpretação no TCE.</b></p><ul><li>13–15: leve</li><li>9–12: moderado</li><li>3–8: grave; considerar proteção de via aérea</li></ul>
+  <p><b>GCS-P.</b> Subtrai a reatividade pupilar (0 = ambas reagem, 1 = uma, 2 = nenhuma). Vai de 1 a 15 e melhora a estimativa de prognóstico no TCE.</p>
+  <p><b>Cuidado.</b> Sedação, intoxicação, hipoglicemia, afasia e choque baixam o escore sem lesão estrutural. Queda de 2 ou mais pontos é sinal de alarme.</p>`,
+  rass: `<p><b>O que é.</b> Escala de agitação e sedação, de +4 (combativo) a −5 (não desperta).</p>
+  <p><b>Como aplicar (menos de 1 minuto).</b></p><ol><li>Observe por 30 s. Se alerta e calmo = 0; se agitado, pontue de +1 a +4.</li>
+  <li>Se não está alerta, chame pelo nome e peça para abrir os olhos e olhar para você: −1 (mantém > 10 s), −2 (< 10 s), −3 (se mexe, sem contato visual).</li>
+  <li>Sem resposta à voz, estimule fisicamente (sacudir o ombro, pressão esternal): −4 se responde, −5 se não responde.</li></ol>
+  <p><b>Interpretação.</b> Alvo habitual: sedação leve, RASS 0 a −2 (PADIS 2018), salvo indicação de sedação profunda (SDRA grave com bloqueio, hipertensão intracraniana, estado de mal). RASS −4 ou −5 não permite avaliar delirium; de −3 para cima, aplicar o CAM-ICU.</p>`,
+  pam: `<p><b>O que é.</b> Pressão média que perfunde os órgãos durante o ciclo cardíaco. Estimativa: (PAS + 2 × PAD) ÷ 3. A PAI mede diretamente e é preferível no paciente em vasopressor.</p>
+  <p><b>Interpretação.</b></p><ul><li>Normal: cerca de 70–100 mmHg.</li>
+  <li>Choque séptico: alvo inicial ≥ 65 mmHg (SSC 2021). Metas maiores não reduziram mortalidade (SEPSISPAM); no idoso, 60–65 foi seguro (estudo 65).</li>
+  <li>Sempre junto com perfusão: lactato, tempo de enchimento capilar, diurese, nível de consciência.</li>
+  <li>Neurocrítico: pressão de perfusão cerebral = PAM − PIC; alvo de 60–70 mmHg no TCE grave (Brain Trauma Foundation).</li></ul>`,
+  tfg: `<p><b>O que é.</b> Estimativa da taxa de filtração glomerular a partir da creatinina. A CKD-EPI 2021 (sem variável de raça) é a recomendada pelo KDIGO 2024 e pela SBN. A Cockcroft-Gault estima o clearance de creatinina em mL/min, sem normalizar pela superfície corporal, e ainda aparece em muitas bulas.</p>
+  <p><b>Definição de DRC (KDIGO 2024).</b> Alteração de estrutura ou função renal por <b>mais de 3 meses</b>: TFG &lt; 60 ou marcador de lesão (albuminúria ≥ 30 mg/g, alteração de sedimento, distúrbio tubular, alteração de imagem ou biópsia, transplante).</p>
+  <p><b>Categorias de TFG (mL/min/1,73m²).</b></p>
+  <table class="tbl"><thead><tr><th>Estágio</th><th>TFG</th><th>Descrição</th></tr></thead><tbody>
+  <tr><td>G1</td><td>≥ 90</td><td>Normal ou alta (DRC só com marcador de lesão)</td></tr>
+  <tr><td>G2</td><td>60–89</td><td>Levemente diminuída (idem)</td></tr>
+  <tr><td>G3a</td><td>45–59</td><td>Leve a moderadamente diminuída</td></tr>
+  <tr><td>G3b</td><td>30–44</td><td>Moderada a gravemente diminuída</td></tr>
+  <tr><td>G4</td><td>15–29</td><td>Gravemente diminuída; preparar terapia renal</td></tr>
+  <tr><td>G5</td><td>&lt; 15</td><td>Falência renal (com ou sem diálise)</td></tr></tbody></table>
+  <p><b>Albuminúria (relação albumina/creatinina urinária).</b> A1 &lt; 30 mg/g; A2 30–300; A3 &gt; 300. O estágio completo junta os dois (ex.: G3aA2). O risco de progressão e de eventos cardiovasculares sobe com os dois eixos: baixo (G1–G2 A1), moderado, alto, muito alto (G4–G5 ou G3b com A2–A3).</p>
+  <p><b>Na UTI.</b> As fórmulas exigem creatinina estável. Na lesão renal aguda superestimam a função; use a diurese e o estadiamento KDIGO de LRA (preencha a creatinina basal). Massa muscular baixa (idoso, amputado, desnutrido, internação longa) também superestima. Cistatina C ajuda nesses casos. Para ajuste de dose, siga a bula ou a farmácia clínica.</p>
+  <p><b>LRA (KDIGO 2012).</b> Estágio 1: creatinina 1,5–1,9× a basal ou aumento ≥ 0,3 mg/dL em 48 h, ou diurese &lt; 0,5 mL/kg/h por 6–12 h. Estágio 2: 2,0–2,9×, ou &lt; 0,5 mL/kg/h por ≥ 12 h. Estágio 3: ≥ 3×, creatinina ≥ 4,0, início de TRS, ou &lt; 0,3 mL/kg/h por ≥ 24 h ou anúria ≥ 12 h.</p>`,
+  bh: `<p><b>O que é.</b> Diferença entre tudo que entrou e tudo que saiu no período (geralmente 6, 12 ou 24 h). Some também as drogas em bomba e diluições de antibióticos, que somam muito no fim do dia.</p>
+  <p><b>Perdas insensíveis.</b> Pele e respiração, cerca de 0,5 mL/kg/h no adulto. Aumentam com febre (cerca de 10–15% por °C acima de 37), taquipneia, queimadura e ferida aberta. Em VM com umidificação aquecida a perda respiratória é menor.</p>
+  <p><b>Interpretação.</b></p><ul>
+  <li>Olhe o <b>balanço acumulado</b> desde a admissão, não só o do dia.</li>
+  <li>Sobrecarga hídrica acima de 10% do peso de admissão está associada a mais mortalidade, mais tempo de VM e mais LRA.</li>
+  <li>Fases da fluidoterapia: ressuscitação, otimização, estabilização e desressuscitação. Passada a fase aguda, buscar balanço neutro ou negativo se houver congestão.</li>
+  <li>Diurese &lt; 0,5 mL/kg/h por 6 h já é critério de LRA (KDIGO).</li>
+  <li>O balanço é uma estimativa com muitas fontes de erro; peso diário e exame clínico ajudam a conferir.</li></ul>`,
+  nutri: `<p><b>O que é.</b> Estimativa das metas de energia e proteína no paciente crítico.</p>
+  <p><b>Como usar.</b></p><ul>
+  <li>Iniciar dieta enteral em 24–48 h se estável hemodinamicamente, progredindo ao longo de 3–7 dias.</li>
+  <li>Fase aguda (primeiros 7–10 dias): 12–25 kcal/kg/dia (ASPEN/SCCM 2022). A ESPEN 2023 sugere até 70% do gasto na fase inicial e 80–100% depois do 3º dia.</li>
+  <li>Proteína: 1,2–2,0 g/kg/dia, de forma progressiva.</li>
+  <li>Obesos: usar peso ajustado ou ideal conforme a diretriz (ASPEN/SCCM: IMC 30–50, 11–14 kcal/kg de peso atual; proteína 2,0 g/kg de peso ideal).</li>
+  <li>Risco de síndrome de realimentação (desnutrido, jejum prolongado, etilista): começar devagar e dosar fósforo, potássio e magnésio.</li>
+  <li>Calorimetria indireta, quando disponível, é o padrão-ouro. Conferir sempre com a equipe de nutrição.</li></ul>`,
+};
+CALCS.forEach(c => { if (INFO[c.id]) c.info = INFO[c.id]; });
+
 // ---------- Categorias (botões) ----------
 export const CATS = [
-  { id: 'escores', icon: 'gauge', curto: 'Escores', nome: 'Índices, escores e TFG', ids: ['sofa2', 'glasgow', 'rass', 'pam', 'tfg', 'nutri'] },
+  { id: 'escores', icon: 'gauge', curto: 'Escores', nome: 'Índices, escores e TFG', ids: ['sofa2', 'glasgow', 'rass', 'pam', 'tfg', 'bh', 'nutri'] },
   { id: 'drogas', icon: 'syringe', curto: 'Drogas', nome: 'Drogas e diluições', ids: ['dva', 'dose', 'gotas'] },
   { id: 'vm', icon: 'lungs', curto: 'VM e gaso', nome: 'VM, gasometria, balanço hídrico e eletrólitos', ids: ['pbw', 'mecanica', 'pf', 'ag', 'bh', 'na', 'ca', 'osm'] },
 ];
@@ -345,6 +418,7 @@ export function renderCalc(main, esc, id) {
   const cat = catOf(id);
   main.innerHTML = `${cat ? `<a class="back" href="#/calc?c=${cat.id}">‹ ${esc(cat.nome)}</a>` : ''}<form class="card" id="cf"><div class="grid2">${c.fields.map(field).join('')}</div></form>
     <section class="card" id="cres"></section>
+    ${c.info ? `<section class="card guide info"><h3>Sobre ${esc(c.nome)}</h3>${c.info}</section>` : ''}
     <p class="muted small">Referência: ${esc(c.ref)}</p>`;
   const form = main.querySelector('#cf');
   const run = () => {
