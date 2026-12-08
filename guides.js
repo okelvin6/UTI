@@ -1,4 +1,5 @@
 import { PHOTOS } from './photos.js';
+import { PROCEDURES } from './procedures.js';
 // Guias de consulta rápida (texto próprio, resumido). RASCUNHO PARA ESTUDO: revisar com preceptor e protocolos locais.
 // Cada guia: id, titulo, grupo, ref, secoes [{h, html}] ; procedimentos têm material[] (checklist), passos[], complicacoes.
 
@@ -91,79 +92,7 @@ export const GUIDES = [
     ],
   },
 
-  // =================== PROCEDIMENTOS ===================
-  {
-    id: 'proc-iot', grupo: 'Procedimentos', titulo: 'Intubação orotraqueal (sequência rápida)',
-    ref: 'Diretriz de Via Aérea no Paciente Crítico (Difficult Airway Society, 2018); ABRAMEDE/AMIB.',
-    material: ['Monitor (ECG, PA, SpO2) e capnógrafo', 'Oxigênio, bolsa-válvula-máscara com reservatório e PEEP', 'Aspirador ligado com sonda rígida (Yankauer)',
-      'Laringoscópio testado: lâminas curvas 3 e 4 (ou videolaringoscópio)', 'Tubos 7,0 / 7,5 / 8,0 (e um menor), cuff testado', 'Fio-guia e bougie',
-      'Seringa 10 mL', 'Cânula de Guedel e máscara laríngea (resgate)', 'Fixador de tubo', 'Drogas aspiradas e identificadas (indutor, BNM, vasopressor em push-dose)',
-      'Dois acessos venosos pérvios', 'Ventilador montado e testado', 'Kit de cricotireoidostomia disponível'],
-    passos: ['Avaliar via aérea difícil (LEMON, história, anatomia) e plano A/B/C com a equipe.', 'Pré-oxigenar 3–5 min (máscara com reservatório, VNI ou CNAF); cabeceira 20–30°.',
-      'Otimizar hemodinâmica: volume e/ou vasopressor antes da indução se hipotenso.', 'Posicionar: "sniffing position" (orelha alinhada ao esterno).',
-      'Indução: etomidato 0,3 mg/kg ou cetamina 1–2 mg/kg (ou propofol se estável).', 'Bloqueio: rocurônio 1,2 mg/kg ou succinilcolina 1,5 mg/kg.',
-      'Laringoscopia após 45–60 s; visualizar cordas e passar o tubo até o cuff ultrapassar as cordas.', 'Insuflar cuff, confirmar com capnografia (padrão-ouro), ausculta e expansão.',
-      'Fixar e anotar a rima labial; conectar ao ventilador com ajuste protetor.', 'Iniciar sedoanalgesia contínua; solicitar RX de tórax.'],
-    complicacoes: 'Hipoxemia, hipotensão pós-intubação, intubação esofágica ou seletiva, aspiração, trauma dentário/de via aérea, PCR. Falhou duas vezes: ventilar com bolsa ou máscara laríngea e chamar ajuda.',
-  },
-  {
-    id: 'proc-cvc', grupo: 'Procedimentos', titulo: 'Acesso venoso central guiado por ultrassom',
-    ref: 'ANVISA: Medidas de Prevenção de Infecção Relacionada à Assistência à Saúde (2017); ASA 2020 (acesso venoso central).',
-    material: ['Ultrassom com transdutor linear e capa estéril com gel estéril', 'Kit de cateter (duplo ou triplo lúmen) com fio-guia e dilatador', 'Clorexidina alcoólica 0,5–2%',
-      'Gorro, máscara, avental estéril e luvas estéreis', 'Campos estéreis grandes (barreira máxima)', 'Lidocaína 1–2% sem vasoconstritor, agulha e seringa',
-      'Soro fisiológico para preencher as vias', 'Gaze estéril, bisturi lâmina 11', 'Fio de sutura (nylon 3-0) e porta-agulha', 'Curativo transparente estéril', 'Monitor cardíaco'],
-    passos: ['Indicação e consentimento; checar coagulação e plaquetas se possível.', 'Escolher sítio: jugular interna ou subclávia (menor infecção na subclávia); evitar femoral se possível.',
-      'Higiene das mãos, paramentação completa e antissepsia ampla com clorexidina (deixar secar).', 'Posicionar: Trendelenburg para jugular/subclávia; cabeça levemente rodada.',
-      'Identificar veia (compressível, sem pulsação) e artéria ao US; anestesiar a pele.', 'Puncionar sob visão do US com aspiração contínua até refluxo venoso escuro e não pulsátil.',
-      'Passar o fio-guia (Seldinger) sem resistência, vigiando arritmias; confirmar fio na veia ao US.', 'Pequena incisão, dilatar só o subcutâneo, passar o cateter sobre o fio e retirar o fio (nunca soltar o fio).',
-      'Aspirar e lavar todas as vias; fixar com sutura e curativo transparente.', 'Confirmar posição: RX (ponta na junção cavoatrial) e excluir pneumotórax antes de usar para drogas.'],
-    complicacoes: 'Punção arterial, pneumotórax, hematoma, arritmia, embolia gasosa, fio-guia perdido, infecção de corrente sanguínea, trombose. Bundle de inserção e revisão diária da necessidade do cateter.',
-  },
-  {
-    id: 'proc-svd', grupo: 'Procedimentos', titulo: 'Sondagem vesical de demora',
-    ref: 'ANVISA 2017 (prevenção de ITU associada a cateter); CDC/HICPAC CAUTI 2009 (atualizado).',
-    material: ['Sonda Foley 2 vias (14–16 Fr adulto)', 'Sistema coletor fechado estéril', 'Kit de cateterismo (cuba, pinça, gazes)', 'Luvas estéreis e campo fenestrado',
-      'Antisséptico (clorexidina aquosa ou PVPI tópico)', 'Lidocaína gel 2% estéril', 'Seringa 10–20 mL com água destilada', 'Fixador ou esparadrapo'],
-    passos: ['Confirmar indicação (débito urinário em instável, retenção, cirurgia) e explicar ao paciente.', 'Higiene íntima com água e sabão; higiene das mãos.',
-      'Abrir material com técnica asséptica; calçar luvas estéreis; testar o balonete.', 'Antissepsia do meato (no homem retrair prepúcio; na mulher afastar os lábios).',
-      'Homem: lidocaína gel na uretra, pênis a 90°; mulher: lubrificar a sonda.', 'Introduzir até a bifurcação (homem) ou até refluxo de urina e mais 2–3 cm (mulher).',
-      'Insuflar o balonete com água destilada (volume indicado na sonda) só após refluxo de urina.', 'Tracionar suavemente, conectar ao coletor fechado e reposicionar o prepúcio.',
-      'Fixar na coxa (mulher) ou hipogástrio (homem); bolsa sempre abaixo da bexiga.', 'Registrar data, calibre e volume; reavaliar a necessidade todos os dias.'],
-    complicacoes: 'Trauma uretral/falso trajeto (nunca insuflar o balão na uretra), ITU, parafimose (reposicionar prepúcio), hematúria, obstrução.',
-  },
-  {
-    id: 'proc-gaso', grupo: 'Procedimentos', titulo: 'Coleta de gasometria arterial',
-    ref: 'CLSI GP43; prática padrão. Teste de Allen tem valor limitado, mas ainda é usado em muitos serviços.',
-    material: ['Seringa de gasometria heparinizada (ou 1–3 mL com heparina líquida, desprezando o excesso)', 'Agulha 22–25G', 'Algodão com álcool 70% ou clorexidina',
-      'Luvas de procedimento', 'Gaze e esparadrapo para compressão', 'Tampa para a seringa', 'Etiqueta e gelo se não for processar em 15–30 min'],
-    passos: ['Anotar FiO2/parâmetros de VM e temperatura.', 'Escolher a artéria radial (1ª), braquial ou femoral; palpar o pulso.',
-      'Opcional: teste de Allen modificado para a radial.', 'Punho em leve extensão; antissepsia.', 'Puncionar com bisel para cima, 30–45° (radial), em direção ao pulso.',
-      'O sangue arterial enche a seringa pela pressão; colher 1 mL.', 'Retirar, comprimir 5 min (10 min se anticoagulado).', 'Remover bolhas, tampar, homogeneizar e enviar imediatamente.'],
-    complicacoes: 'Hematoma, vasoespasmo, trombose, lesão nervosa. Amostra com bolha ou atrasada altera PaO2 e PaCO2.',
-  },
-  {
-    id: 'proc-avp', grupo: 'Procedimentos', titulo: 'Acesso venoso periférico',
-    ref: 'ANVISA 2017; INS Standards of Practice 2021.',
-    material: ['Cateter sobre agulha (18G a 22G conforme uso)', 'Garrote', 'Álcool 70% ou clorexidina alcoólica', 'Luvas de procedimento',
-      'Extensor/torneirinha preenchidos com SF', 'Seringa com SF 10 mL', 'Curativo estéril transparente', 'Gaze'],
-    passos: ['Escolher veia calibrosa do membro superior, distal para proximal; evitar articulações e membro com fístula ou esvaziamento linfático.',
-      'Garrotear 7–10 cm acima; antissepsia e deixar secar (não palpar depois).', 'Tracionar a pele e puncionar com bisel para cima a 15–30°.',
-      'Ao ver refluxo na câmara, avançar 1–2 mm, depois o cateter, retirando a agulha.', 'Soltar o garrote, conectar o extensor e lavar com SF (sem dor ou edema).',
-      'Fixar com curativo transparente, datar e registrar.'],
-    complicacoes: 'Infiltração/extravasamento (atenção a vasopressores e KCl), flebite, hematoma, infecção. Considerar US se acesso difícil.',
-  },
-  {
-    id: 'proc-tqt', grupo: 'Procedimentos', titulo: 'Traqueostomia (percutânea à beira do leito)',
-    ref: 'Consenso sobre traqueostomia (Brasil, AMIB/ABORL); Diretrizes de traqueostomia percutânea (Rajendran, Crit Care 2018). Procedimento do especialista: o interno auxilia.',
-    material: ['Kit de traqueostomia percutânea (dilatador único ou progressivo)', 'Cânula de traqueostomia com cuff (7,0–8,0) e cânula reserva menor', 'Broncoscópio (guia) e/ou ultrassom',
-      'Paramentação e campos estéreis, clorexidina', 'Lidocaína com vasoconstritor', 'Bisturi, pinças, gazes', 'Material de IOT/reintubação pronto',
-      'Sedação, analgesia e bloqueador neuromuscular', 'Cadarço de fixação e seringa para cuff'],
-    passos: ['Indicação (VM prolongada, proteção de via aérea), consentimento e checagem de coagulação.', 'FiO2 100%, sedoanalgesia e bloqueio; hiperextensão cervical com coxim.',
-      'US cervical para vasos e anéis; marcar entre 1º–2º ou 2º–3º anel.', 'Broncoscopista recua o tubo até a ponta ficar logo abaixo das cordas, sob visão.',
-      'Punção traqueal na linha média com visão broncoscópica; passar o fio-guia.', 'Dilatar sobre o fio e inserir a cânula.',
-      'Insuflar cuff, confirmar com capnografia e broncoscopia; retirar o tubo orotraqueal.', 'Fixar a cânula com cadarço; RX de controle.'],
-    complicacoes: 'Sangramento, perda da via aérea, falso trajeto, pneumotórax, enfisema subcutâneo, lesão de parede posterior. Decanulação acidental antes de 7 dias: reintubar por via oral, não tentar reinserir às cegas.',
-  },
+  ...PROCEDURES.map(p => ({ ...p, grupo: 'Procedimentos' })),
 ];
 
 // ---------- Interface ----------
@@ -180,12 +109,23 @@ export function renderGuide(main, esc, id) {
   const saved = JSON.parse(localStorage.getItem(KEY(id)) || '[]');
   const isProc = g.grupo === 'Procedimentos';
   let html = isProc ? `<a class="back" href="#/procedimentos">‹ Procedimentos</a>` : `<a class="back" href="#/estudo">‹ Guias</a>`;
+  const li = arr => arr.map(x => `<li>${esc(x)}</li>`).join('');
+  const sec = (t, body, cls = '') => `<section class="card ${cls}"><h3>${t}</h3>${body}</section>`;
+  if (g.indicacoes) html += `<div class="grid2">` + sec('Indicações', `<ul class="bul">${li(g.indicacoes)}</ul>`, 'ind') +
+    (g.contraindicacoes ? sec('Contraindicações / cuidados', `<ul class="bul">${li(g.contraindicacoes)}</ul>`, 'contra') : '') + `</div>`;
   if (g.material) html += `<section class="card"><div class="row between"><h3>Checklist de material</h3><button class="mini" id="reset">limpar</button></div>
     <ul class="checklist">${g.material.map((m, i) => `<li><label class="check"><input type="checkbox" data-i="${i}" ${saved.includes(i) ? 'checked' : ''}> ${esc(m)}</label></li>`).join('')}</ul></section>`;
+  if (g.preparo) html += sec('Preparo', `<ul class="bul">${li(g.preparo)}</ul>`);
   const ph = PHOTOS[id];
   if (ph) html += `<section class="card"><h3>Imagens</h3><div class="photos">${ph.map(p => `<figure class="photo"><img src="${p.src}" alt="${esc(p.leg)}" loading="lazy"><figcaption>${esc(p.leg)}<small><a href="${p.page}" target="_blank" rel="noopener">${esc(p.autor)}</a>, ${esc(p.lic)}, via Wikimedia Commons</small></figcaption></figure>`).join('')}</div></section>`;
+  if (g.fases) { let n = 0;
+    html += `<section class="card"><h3>Técnica passo a passo</h3>${g.fases.map((f, k) => `<div class="fase"><h4><span class="fn">${k + 1}</span>${esc(f.fase)}</h4><ol class="steps" start="${n + 1}">${f.itens.map(x => { n++; return `<li>${esc(x)}</li>`; }).join('')}</ol></div>`).join('')}</section>`; }
   if (g.passos) html += `<section class="card"><h3>Passo a passo</h3><ol class="steps">${g.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></section>`;
-  if (g.complicacoes) html += `<section class="card"><h3>Complicações e cuidados</h3><p>${esc(g.complicacoes)}</p></section>`;
+  if (g.pos) html += sec('Depois do procedimento', `<ul class="bul">${li(g.pos)}</ul>`);
+  if (g.erros) html += sec('Erros comuns', `<ul class="bul">${li(g.erros)}</ul>`, 'erros');
+  if (Array.isArray(g.complicacoes)) html += sec('Complicações e conduta', `<table class="tbl"><thead><tr><th>Complicação</th><th>Conduta</th></tr></thead><tbody>${g.complicacoes.map(c => `<tr><td>${esc(c.c)}</td><td>${esc(c.conduta)}</td></tr>`).join('')}</tbody></table>`);
+  else if (g.complicacoes) html += `<section class="card"><h3>Complicações e cuidados</h3><p>${esc(g.complicacoes)}</p></section>`;
+  if (isProc) html += `<p class="warnbox">Rascunho de estudo: revise com o preceptor e siga o protocolo do serviço.</p>`;
   if (g.secoes) html += g.secoes.map(s => `<section class="card guide"><h3>${esc(s.h)}</h3>${s.html}</section>`).join('');
   html += `<p class="muted small">Referências: ${esc(g.ref)}</p>`;
   main.innerHTML = html;
