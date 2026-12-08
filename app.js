@@ -1,6 +1,6 @@
 import * as db from './db.js';
 import { MEDS } from './meds-data.js';
-import { renderCalcList, renderCalc } from './calc.js';
+import { renderCalcList, renderCalc, catButtons, CATS } from './calc.js';
 
 const $ = s => document.querySelector(s);
 const main = () => $('#main');
@@ -113,6 +113,7 @@ const routes = {
         <p class="muted">${evolvedToday.size} de ${patients.length} pacientes evoluídos hoje.</p>
         <div class="row"><a class="btn" href="#/pacientes/novo">+ Paciente</a><a class="btn ghost" href="#/plantao/novo?date=${d}">+ Plantão de hoje</a></div>
       </section>
+      ${catButtons(esc)}
       <section class="card"><h3>Pacientes ativos</h3>
         ${patients.length ? `<ul class="list">${patients.map(p => `
           <li><a href="#/paciente/${p.id}"><b>Leito ${esc(p.leito)}</b> · ${esc(p.iniciais)} <span class="muted">${esc(p.hd || '')}</span></a>
@@ -262,7 +263,13 @@ const routes = {
 
   async calc(id) {
     activeNav('calc');
-    if (!id) { setTitle('Calculadoras'); return renderCalcList(main(), esc); }
+    if (!id) {
+      const c = new URLSearchParams(location.hash.split('?')[1]).get('c');
+      const cat = CATS.find(x => x.id === c);
+      setTitle(cat ? cat.nome : 'Calculadoras'); renderCalcList(main(), esc, c);
+      if (cat) main().insertAdjacentHTML('afterbegin', '<a class="back" href="#/calc">‹ Calculadoras</a>');
+      return;
+    }
     const c = renderCalc(main(), esc, id); setTitle(c ? c.nome : 'Calculadora');
   },
 

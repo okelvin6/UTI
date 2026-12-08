@@ -103,7 +103,7 @@ export const CALCS = [
 
   // ---------------- Hemodinâmica ----------------
   {
-    id: 'dva', nome: 'Drogas em BIC: mL/h ⇄ dose', grupo: 'Hemodinâmica e drogas',
+    id: 'dva', nome: 'Drogas em BIC: mL/h ⇄ dose', grupo: 'Drogas em infusão contínua',
     ref: 'Dose = vazão (mL/h) × concentração ÷ (peso × 60). Diluições padrão variam: confira a da sua UTI e edite massa/volume.',
     fields: [
       { id: 'd', label: 'Droga', type: 'select', options: Object.entries(DVA).map(([k, d]) => [k, d.nome]), def: 'nora' },
@@ -129,7 +129,7 @@ export const CALCS = [
     },
   },
   {
-    id: 'pam', nome: 'PAM (pressão arterial média)', grupo: 'Hemodinâmica e drogas', ref: 'PAM ≈ (PAS + 2 × PAD) / 3. Alvo inicial no choque séptico: ≥ 65 mmHg (SSC 2021).',
+    id: 'pam', nome: 'PAM (pressão arterial média)', grupo: 'Hemodinâmica', ref: 'PAM ≈ (PAS + 2 × PAD) / 3. Alvo inicial no choque séptico: ≥ 65 mmHg (SSC 2021).',
     fields: [{ id: 's', label: 'PAS', unit: 'mmHg' }, { id: 'd', label: 'PAD', unit: 'mmHg' }],
     compute: v => n(v.s) && n(v.d) ? out('PAM', r((+v.s + 2 * +v.d) / 3, 0) + ' mmHg', '', (+v.s + 2 * +v.d) / 3 < 65 ? 'warn' : '') : need,
   },
@@ -235,7 +235,7 @@ export const CALCS = [
 
   // ---------------- Renal ----------------
   {
-    id: 'tfg', nome: 'Função renal: CKD-EPI 2021 e Cockcroft-Gault', grupo: 'Renal',
+    id: 'tfg', nome: 'Função renal: CKD-EPI 2021 e Cockcroft-Gault', grupo: 'Função renal',
     ref: 'Inker LA et al. NEJM 2021 (CKD-EPI sem raça). Cockcroft DW, Gault MH 1976. Fórmulas pressupõem creatinina estável: na LRA superestimam a função.',
     fields: [sexo, { id: 'idade', label: 'Idade', unit: 'anos' }, peso, { id: 'cr', label: 'Creatinina', unit: 'mg/dL' }],
     compute(v) {
@@ -260,15 +260,74 @@ export const CALCS = [
       return h;
     },
   },
+
+  // ---------------- Drogas: outras ----------------
+  {
+    id: 'dose', nome: 'Dose por peso → volume a aspirar', grupo: 'Doses e diluições',
+    ref: 'Volume = dose total ÷ concentração da apresentação. Conferir apresentação disponível na farmácia.',
+    fields: [peso, { id: 'dkg', label: 'Dose prescrita', unit: 'mg/kg' }, { id: 'max', label: 'Dose máxima (opcional)', unit: 'mg' },
+      { id: 'conc', label: 'Concentração da apresentação', unit: 'mg/mL' }],
+    compute(v) {
+      const kg = n(v.peso), d = n(v.dkg), c = n(v.conc), mx = n(v.max); if (!kg || !d) return need;
+      let tot = kg * d, capped = mx && tot > mx; if (capped) tot = mx;
+      let h = out('Dose total', r(tot, 1) + ' mg', capped ? 'Limitada pela dose máxima' : '', capped ? 'warn' : '');
+      if (c) h += out('Volume', r(tot / c, 2) + ' mL');
+      return h;
+    },
+  },
+  {
+    id: 'gotas', nome: 'Gotejamento e tempo de infusão', grupo: 'Doses e diluições',
+    ref: 'Macrogotas: 1 mL = 20 gotas → gotas/min = volume ÷ (horas × 3). Microgotas: 1 mL = 60 microgotas → microgotas/min = mL/h.',
+    fields: [{ id: 'vol', label: 'Volume', unit: 'mL' }, { id: 'h', label: 'Tempo', unit: 'horas' }],
+    compute(v) {
+      const vol = n(v.vol), h = n(v.h); if (!vol || !h) return need;
+      return out('Vazão em bomba', r(vol / h, 1) + ' mL/h') + out('Macrogotas', r(vol / (h * 3), 0) + ' gotas/min') + out('Microgotas', r(vol / h, 0) + ' microgotas/min');
+    },
+  },
+
+  // ---------------- Balanço hídrico ----------------
+  {
+    id: 'bh', nome: 'Balanço hídrico e diurese', grupo: 'Balanço hídrico',
+    ref: 'Perdas insensíveis estimadas em ~0,5 mL/kg/h (≈ 12 mL/kg/dia) no adulto; aumentam com febre, taquipneia e queimaduras. Oligúria: < 0,5 mL/kg/h (KDIGO).',
+    fields: [peso, { id: 'h', label: 'Período', unit: 'horas', def: 12 },
+      { id: 'soro', label: 'Entradas: soros e hidratação', unit: 'mL' }, { id: 'dieta', label: 'Entradas: dieta (enteral/oral/parenteral)', unit: 'mL' },
+      { id: 'drogas', label: 'Entradas: drogas e diluições', unit: 'mL' }, { id: 'outE', label: 'Entradas: outros (sangue, água livre...)', unit: 'mL' },
+      { id: 'diu', label: 'Saídas: diurese', unit: 'mL' }, { id: 'dren', label: 'Saídas: drenos', unit: 'mL' },
+      { id: 'sng', label: 'Saídas: SNG / vômitos / estase', unit: 'mL' }, { id: 'outS', label: 'Saídas: evacuações, UF, outros', unit: 'mL' },
+      { id: 'pi', label: 'Incluir perdas insensíveis estimadas', type: 'select', options: [['1', 'Sim'], ['0', 'Não']], def: '1' }],
+    compute(v) {
+      const s = k => n(v[k]) || 0, h = n(v.h) || 24, kg = n(v.peso);
+      const ent = s('soro') + s('dieta') + s('drogas') + s('outE'), sai = s('diu') + s('dren') + s('sng') + s('outS');
+      if (!ent && !sai) return need;
+      const pi = v.pi === '1' && kg ? 0.5 * kg * h : 0;
+      const bh = ent - sai - pi;
+      let html = out('Entradas', r(ent, 0) + ' mL') + out('Saídas', r(sai, 0) + ' mL') + (pi ? out('Perdas insensíveis (estimadas)', r(pi, 0) + ' mL') : '');
+      html += out(`Balanço em ${h} h`, (bh > 0 ? '+' : '') + r(bh, 0) + ' mL', '', Math.abs(bh) > 1000 ? 'warn' : '');
+      if (kg && s('diu')) { const d = s('diu') / kg / h; html += out('Diurese', r(d, 2) + ' mL/kg/h', d < 0.5 ? 'Oligúria (< 0,5 mL/kg/h)' : '', d < 0.5 ? 'warn' : ''); }
+      return html;
+    },
+  },
 ];
+
+// ---------- Categorias (botões) ----------
+export const CATS = [
+  { id: 'escores', icon: '📊', nome: 'Índices, escores e TFG', ids: ['sofa2', 'glasgow', 'rass', 'pam', 'tfg', 'nutri'] },
+  { id: 'drogas', icon: '💉', nome: 'Drogas e diluições', ids: ['dva', 'dose', 'gotas'] },
+  { id: 'vm', icon: '🫁', nome: 'VM, gasometria, balanço hídrico e eletrólitos', ids: ['pbw', 'mecanica', 'pf', 'ag', 'bh', 'na', 'ca', 'osm'] },
+];
+export const catOf = id => CATS.find(c => c.ids.includes(id));
 
 // ---------- Interface ----------
 const KEY = 'calc-shared';
 const shared = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 
-export function renderCalcList(main, esc) {
+export const catButtons = esc => `<div class="catbtns">${CATS.map(c => `<a class="catbtn" href="#/calc?c=${c.id}"><span>${c.icon}</span>${esc(c.nome)}</a>`).join('')}</div>`;
+
+export function renderCalcList(main, esc, catId) {
+  const cat = CATS.find(c => c.id === catId);
+  if (!cat) { main.innerHTML = catButtons(esc); return null; }
   const groups = {};
-  CALCS.forEach(c => (groups[c.grupo] ||= []).push(c));
+  cat.ids.map(id => CALCS.find(c => c.id === id)).forEach(c => (groups[c.grupo] ||= []).push(c));
   main.innerHTML = `<p class="warnbox">Ferramentas de estudo. Confira valores e condutas com a equipe e os protocolos do hospital.</p>` +
     Object.entries(groups).map(([g, cs]) => `<section class="card"><h3>${esc(g)}</h3><ul class="list">${cs.map(c => `<li><a href="#/calc/${c.id}"><b>${esc(c.nome)}</b></a></li>`).join('')}</ul></section>`).join('');
 }
@@ -281,7 +340,8 @@ export function renderCalc(main, esc, id) {
     if (f.type === 'select') return `<label>${esc(f.label)}<select name="${f.id}">${f.options.map(([k, l]) => `<option value="${esc(k)}" ${String(val) === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
     return `<label>${esc(f.label)}${f.unit ? ` <small>(${esc(f.unit)})</small>` : ''}<input name="${f.id}" inputmode="decimal" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}"></label>`;
   };
-  main.innerHTML = `<form class="card" id="cf"><div class="grid2">${c.fields.map(field).join('')}</div></form>
+  const cat = catOf(id);
+  main.innerHTML = `${cat ? `<a class="back" href="#/calc?c=${cat.id}">‹ ${esc(cat.nome)}</a>` : ''}<form class="card" id="cf"><div class="grid2">${c.fields.map(field).join('')}</div></form>
     <section class="card" id="cres"></section>
     <p class="muted small">Referência: ${esc(c.ref)}</p>`;
   const form = main.querySelector('#cf');
