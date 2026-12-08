@@ -1,14 +1,16 @@
 // Guarda o app no aparelho para funcionar sem internet. Mude VERSION a cada atualização.
-const VERSION = 'v8-2026-12-08';
-const FILES = ['./', './index.html', './styles.css', './app.js', './db.js', './meds-data.js', './calc.js', './guides.js', './icons.js', './manifest.webmanifest',
+const VERSION = 'v9-2026-12-08';
+const FILES = ['./', './index.html', './styles.css', './app.js', './db.js', './meds-data.js', './calc.js', './guides.js', './icons.js', './photos.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
+const IMAGES = ["https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Intubation_endotracheal_tube_laryngoscope.jpg/960px-Intubation_endotracheal_tube_laryngoscope.jpg", "https://upload.wikimedia.org/wikipedia/commons/a/ac/Macintosh_Blades.jpg", "https://upload.wikimedia.org/wikipedia/commons/8/87/Larinqoskopiya-Cormack-Lehane.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Checking_pulmonary_sounds_after_intubation.jpg/960px-Checking_pulmonary_sounds_after_intubation.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Central_venous_catheter_set.jpg/960px-Central_venous_catheter_set.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Seldinger.png/960px-Seldinger.png", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Blausen_0181_Catheter_CentralVenousAccessDevice_NonTunneled.png/960px-Blausen_0181_Catheter_CentralVenousAccessDevice_NonTunneled.png", "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Jugulariskatheter_beidseits_72M_-_CR_ap_-_001.jpg/960px-Jugulariskatheter_beidseits_72M_-_CR_ap_-_001.jpg", "https://upload.wikimedia.org/wikipedia/commons/0/07/Foley_catheter.png", "https://upload.wikimedia.org/wikipedia/commons/a/aa/Foley_catheter_in_place.png", "https://upload.wikimedia.org/wikipedia/commons/9/93/Foley_Catheter_CH_14.jpg", "https://upload.wikimedia.org/wikipedia/commons/9/9a/RadialArteryWristPalmView.png", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Placement_of_intravenous_cannula_1.jpg/960px-Placement_of_intravenous_cannula_1.jpg", "https://upload.wikimedia.org/wikipedia/commons/2/24/Placement_of_intravenous_cannula_2.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Placement_of_intravenous_cannula_3.jpg/960px-Placement_of_intravenous_cannula_3.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Different_size_venous_catheters.JPG/960px-Different_size_venous_catheters.JPG", "https://upload.wikimedia.org/wikipedia/commons/e/ed/Tracheostomy_NIH.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Tracheostomy_tube_cuffed.jpg/960px-Tracheostomy_tube_cuffed.jpg"];
+self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(async c => { await c.addAll(FILES); await Promise.all(IMAGES.map(u => fetch(u, { mode: 'no-cors' }).then(r => c.put(u, r)).catch(() => {}))); })); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Rede primeiro (pega atualizações quando há internet), cache quando offline.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (e.request.url.startsWith('https://upload.wikimedia.org/')) { e.respondWith(caches.match(e.request.url).then(r => r || fetch(e.request.url, { mode: 'no-cors' }).then(res => { const cp = res.clone(); caches.open(VERSION).then(c => c.put(e.request.url, cp)); return res; }))); return; }
   e.respondWith(fetch(e.request).then(r => {
     if (r.ok && new URL(e.request.url).origin === location.origin) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
     return r;
