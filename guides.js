@@ -193,6 +193,9 @@ export function renderGuide(main, esc, id) {
     const on = [...main.querySelectorAll('.checklist input:checked')].map(x => +x.dataset.i);
     localStorage.setItem(KEY(id), JSON.stringify(on));
   });
+  main.querySelectorAll('.photo img').forEach(img => img.onclick = () => {
+    const o = document.createElement('div'); o.className = 'lightbox'; o.innerHTML = `<img src="${img.src}" alt="">`; o.onclick = () => o.remove(); document.body.appendChild(o);
+  });
   const rs = main.querySelector('#reset'); if (rs) rs.onclick = () => { localStorage.removeItem(KEY(id)); renderGuide(main, esc, id); };
   return { ...g, isProc };
 }
