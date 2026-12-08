@@ -167,17 +167,18 @@ export const GUIDES = [
 
 // ---------- Interface ----------
 const KEY = id => 'proc-check-' + id;
-export function renderGuideList(main, esc) {
+export function renderGuideList(main, esc, proc) {
   const groups = {};
-  GUIDES.forEach(g => (groups[g.grupo] ||= []).push(g));
+  GUIDES.filter(g => (g.grupo === 'Procedimentos') === !!proc).forEach(g => (groups[g.grupo] ||= []).push(g));
   main.innerHTML = `<p class="warnbox">Resumos para estudo, revisados contra as referências citadas. Sempre siga o protocolo do serviço e o preceptor.</p>` +
     Object.entries(groups).map(([g, list]) => `<section class="card"><h3>${esc(g)}</h3><ul class="list">${list.map(x => `<li><a href="#/guia/${x.id}"><b>${esc(x.titulo)}</b></a></li>`).join('')}</ul></section>`).join('') +
-    `<section class="card"><h3>Em breve</h3><p class="muted">Caderno de estudos, exames por hipótese, laboratório, RX, TC, ultrassom e POCUS.</p></section>`;
+    (proc ? '' : `<section class="card"><h3>Em breve</h3><p class="muted">Caderno de estudos, exames por hipótese, laboratório, RX, TC, ultrassom e POCUS.</p></section>`);
 }
 export function renderGuide(main, esc, id) {
   const g = GUIDES.find(x => x.id === id); if (!g) { main.innerHTML = '<p class="card">Não encontrado.</p>'; return null; }
   const saved = JSON.parse(localStorage.getItem(KEY(id)) || '[]');
-  let html = `<a class="back" href="#/estudo">‹ Guias</a>`;
+  const isProc = g.grupo === 'Procedimentos';
+  let html = isProc ? `<a class="back" href="#/procedimentos">‹ Procedimentos</a>` : `<a class="back" href="#/estudo">‹ Guias</a>`;
   if (g.material) html += `<section class="card"><div class="row between"><h3>Checklist de material</h3><button class="mini" id="reset">limpar</button></div>
     <ul class="checklist">${g.material.map((m, i) => `<li><label class="check"><input type="checkbox" data-i="${i}" ${saved.includes(i) ? 'checked' : ''}> ${esc(m)}</label></li>`).join('')}</ul></section>`;
   if (g.passos) html += `<section class="card"><h3>Passo a passo</h3><ol class="steps">${g.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></section>`;
@@ -190,5 +191,5 @@ export function renderGuide(main, esc, id) {
     localStorage.setItem(KEY(id), JSON.stringify(on));
   });
   const rs = main.querySelector('#reset'); if (rs) rs.onclick = () => { localStorage.removeItem(KEY(id)); renderGuide(main, esc, id); };
-  return g;
+  return { ...g, isProc };
 }

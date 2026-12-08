@@ -7,7 +7,7 @@ import { ICONS } from './icons.js';
 const NAV = [
   ['#/', 'home', 'home', 'Hoje'], ['#/pacientes', 'pacientes', 'bed', 'Pacientes'], ['#/agenda', 'agenda', 'calendar', 'Agenda'],
   ...CATS.map(c => [`#/calc?c=${c.id}`, c.id, c.icon, c.curto]),
-  ['#/medicamentos', 'meds', 'pill', 'Remédios'], ['#/estudo', 'estudo', 'book', 'Guias'], ['#/ajustes', 'ajustes', 'shield', 'Backup'],
+  ['#/procedimentos', 'proc', 'clipboard', 'Procedimentos'], ['#/medicamentos', 'meds', 'pill', 'Remédios'], ['#/estudo', 'estudo', 'book', 'Guias'], ['#/ajustes', 'ajustes', 'shield', 'Backup'],
 ];
 document.getElementById('nav').innerHTML = NAV.map(([h, r, i, l]) => `<a href="${h}" data-r="${r}"><span class="ic">${ICONS[i]}</span>${l}</a>`).join('');
 
@@ -286,7 +286,10 @@ const routes = {
     setTitle('Guias'); activeNav('estudo'); renderGuideList(main(), esc);
   },
   async guia(id) {
-    activeNav('estudo'); const g = renderGuide(main(), esc, id); setTitle(g ? g.titulo : 'Guia');
+    const g = renderGuide(main(), esc, id); activeNav(g?.isProc ? 'proc' : 'estudo'); setTitle(g ? g.titulo : 'Guia');
+  },
+  async procedimentos() {
+    setTitle('Procedimentos'); activeNav('proc'); renderGuideList(main(), esc, true);
   },
 
   async ajustes() {
