@@ -4,6 +4,9 @@ const DB_VERSION = 1;
 export const STORES = ['patients', 'notes', 'shifts', 'myMeds', 'settings'];
 
 let dbPromise;
+// O Safari (iPad) fecha a conexão do IndexedDB quando o app vai para segundo plano,
+// quando falta memória ou quando outra aba/versão pede atualização. Por isso a conexão
+// é reaberta sob demanda e cada operação tenta de novo uma vez se a conexão caiu.
 function open() {
   if (!dbPromise) {
     dbPromise = new Promise((resolve, reject) => {
@@ -14,21 +17,46 @@ function open() {
           if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' });
         }
       };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const db = req.result;
+        const drop = () => { if (dbPromise && dbPromise._db === db) dbPromise = null; };
+        db.onclose = drop;
+        db.onversionchange = () => { drop(); db.close(); };
+        dbPromise._db = db;
+        resolve(db);
+      };
+      req.onerror = () => { dbPromise = null; reject(req.error); };
+      req.onblocked = () => console.warn('IndexedDB: abertura bloqueada por outra aba');
     });
   }
   return dbPromise;
 }
 
-function tx(store, mode, fn) {
-  return open().then(db => new Promise((resolve, reject) => {
+const closing = e => e && (e.name === 'InvalidStateError' || e.name === 'AbortError' || /closing|closed/i.test(e.message || ''));
+
+function runTx(db, store, mode, fn) {
+  return new Promise((resolve, reject) => {
     const t = db.transaction(store, mode);
     const s = t.objectStore(store);
     const out = fn(s);
     t.oncomplete = () => resolve(out && out.result !== undefined ? out.result : out);
     t.onerror = () => reject(t.error);
-  }));
+    t.onabort = () => reject(t.error || new DOMException('Transação abortada', 'AbortError'));
+  });
+}
+
+async function tx(store, mode, fn, retry = true) {
+  const db = await open();
+  try {
+    return await runTx(db, store, mode, fn);
+  } catch (e) {
+    if (retry && closing(e)) {
+      if (dbPromise && dbPromise._db === db) dbPromise = null;
+      try { db.close(); } catch {}
+      return tx(store, mode, fn, false);
+    }
+    throw e;
+  }
 }
 
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
