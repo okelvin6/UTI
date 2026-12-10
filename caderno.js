@@ -2411,4 +2411,113 @@ export const CADERNO = [
         <tr><td>Ferritina</td><td>&gt; 10.000: pensar em HLH (HScore)</td></tr></table>` },
     ],
   },
+  // ======================================================================
+  // PILAR 3 · LABORATÓRIO: COAGULOGRAMA, CIVD E TROMBOELASTOGRAFIA
+  // ======================================================================
+  {
+    id: 'cad-lab-coagulacao', grupo: PILARES[2].grupo, titulo: 'Coagulograma, CIVD e tromboelastografia', atualizado: '10/12/2026',
+    ref: 'Hoffman M, Monroe DM. A cell-based model of hemostasis (Thromb Haemost 2001); Taylor FB et al. ISTH DIC score (Thromb Haemost 2001); Iba T et al. Sepsis-induced coagulopathy (SIC) – ISTH 2019 (J Thromb Haemost 2019); Levi M, Scully M (CIVD, Blood 2018); Rossaint R et al. European guideline on management of major bleeding and coagulopathy following trauma, 6ª ed. (Crit Care 2023); Görlinger K et al. (algoritmos ROTEM); Gonzalez E et al. (TEG vs testes convencionais no trauma, Ann Surg 2016); ITACTIC (Intensive Care Med 2021); Northup PG, Intagliata NM (coagulação na cirrose, AASLD 2021); Garcia DA (monitorização de anticoagulantes, CHEST 2012) e ASH 2018 VTE guidelines; Marino, The ICU Book, 4ª ed.; Tratado de Medicina Intensiva AMIB.',
+    secoes: [
+      { h: 'Como usar este capítulo', html: `<p>Os testes de coagulação são pedidos diariamente na UTI, mas os convencionais (TP/INR, TTPa, fibrinogênio, plaquetas) foram criados para monitorar anticoagulantes e triar deficiências hereditárias, <b>não</b> para prever sangramento no paciente crítico. Medem o tempo até a formação dos primeiros fios de fibrina em plasma sem células, a 37 °C, com cálcio e pH ideais, e ignoram plaquetas, endotélio, hipotermia, acidose, fibrinólise e o equilíbrio entre pró e anticoagulantes. Por isso um INR de 1,8 na cirrose não significa "sangra mais", e um coagulograma normal não exclui coagulopatia num politraumatizado hipotérmico. Este capítulo explica o que cada teste mede, como interpretá-los, o diagnóstico de CIVD e coagulopatia da sepse, o uso dos <b>testes viscoelásticos</b> (ROTEM e TEG) e a monitorização de anticoagulantes.</p>` },
+
+      { h: '1. Fisiologia: do modelo em cascata ao modelo celular', html: `<p>O <b>modelo clássico em cascata</b> separa a via <b>extrínseca</b> (fator tecidual + fator VII) e a via <b>intrínseca</b> (fatores XII, XI, IX, VIII), que convergem na via <b>comum</b> (X, V, II/protrombina, I/fibrinogênio). Ele não descreve bem a hemostasia in vivo, mas explica os testes de laboratório: o <b>TP</b> avalia as vias extrínseca e comum; o <b>TTPa</b>, as vias intrínseca e comum.</p>
+        <p>O <b>modelo celular</b> (Hoffman e Monroe) descreve a coagulação em superfícies celulares em três fases sobrepostas: <b>iniciação</b> (o fator tecidual exposto na lesão, em fibroblastos e monócitos, liga o fator VIIa e ativa X e IX, gerando pequenas quantidades de trombina); <b>amplificação</b> (essa trombina ativa plaquetas e os fatores V, VIII e XI na superfície plaquetária); e <b>propagação</b> (os complexos tenase [IXa-VIIIa] e protrombinase [Xa-Va] na superfície das plaquetas ativadas geram uma "explosão" de trombina, que converte fibrinogênio em fibrina, estabilizada pelo fator XIII). A <b>plaqueta</b> é protagonista, e as anticoagulações naturais (antitrombina, proteínas C e S, inibidor da via do fator tecidual) e a <b>fibrinólise</b> (plasmina, que degrada fibrina gerando produtos como o D-dímero, controlada por PAI-1 e alfa-2-antiplasmina) mantêm o equilíbrio. A coagulação depende de <b>temperatura</b> (cada grau abaixo de 37 °C reduz a atividade enzimática ~ 10%), <b>pH</b> (acidose &lt; 7,2 reduz muito a geração de trombina) e <b>cálcio iônico</b> (fator IV; &lt; 0,9 mmol/L prejudica a coagulação): a "tríade letal" do trauma.</p>
+        <p>Os fatores II, VII, IX e X (e as proteínas C e S) são <b>dependentes de vitamina K</b>. O fator VII tem a menor meia-vida (~ 6 h), por isso o TP/INR é o primeiro a alargar na deficiência de vitamina K, na varfarina e na insuficiência hepática aguda (marcador de função de síntese). O fator VIII é produzido também fora do fígado (endotélio) e sobe na inflamação: na hepatopatia, fica normal ou alto.</p>` },
+
+      { h: '2. Testes convencionais: o que medem e como interpretar', html: `<p><b>Coleta.</b> Tubo de citrato de sódio 3,2% (tampa azul), com <b>preenchimento completo</b> (a relação 9:1 sangue:citrato é crítica; tubo pouco cheio prolonga falsamente os tempos), sem contaminação por heparina (não colher de cateter heparinizado sem desprezar volume adequado; a heparina prolonga o TTPa e, em altas doses, o TP), sem coágulos, processado em até 4 h. Hematócrito &gt; 55% exige ajuste do volume de citrato.</p>
+        <ul><li><b>Tempo de protrombina (TP)</b> (10–13 s) e <b>INR</b> (0,8–1,2): sensível a deficiências de VII, X, V, II e fibrinogênio. O INR padroniza o TP para monitorar a <b>varfarina</b>; fora desse uso, é apenas um TP normalizado e não se correlaciona linearmente com risco de sangramento. Prolongado em: varfarina, deficiência de vitamina K (jejum, antibióticos, má absorção, colestase), insuficiência hepática, CIVD, diluição, inibidores diretos do Xa e da trombina (efeito variável conforme o reagente), heparina em dose alta.</li>
+        <li><b>TTPa</b> (25–35 s; relação paciente/controle &lt; 1,2–1,3): sensível a deficiências de XII, XI, IX, VIII, X, V, II e fibrinogênio. Prolongado em: <b>heparina não fracionada</b>, dabigatrana e argatrobana, hemofilias e doença de von Willebrand grave, CIVD, insuficiência hepática, <b>anticoagulante lúpico</b> (prolonga in vitro, mas é <b>protrombótico</b> in vivo), deficiência de fator XII (sem sangramento) e contaminação por heparina. Encurtado na inflamação intensa (fator VIII muito alto), o que pode mascarar a monitorização da heparina.</li>
+        <li><b>Teste de mistura</b> (plasma do paciente + plasma normal 1:1): se o TTPa ou o TP <b>corrige</b>, há deficiência de fator; se <b>não corrige</b>, há inibidor (anticoagulante lúpico, inibidor adquirido de fator VIII, heparina).</li>
+        <li><b>Tempo de trombina (TT)</b> (14–21 s): avalia a conversão de fibrinogênio em fibrina; muito sensível à heparina e à dabigatrana (TT normal exclui níveis significativos de dabigatrana), prolongado na hipo e disfibrinogenemia e com produtos de degradação de fibrina.</li>
+        <li><b>Fibrinogênio</b> (método de Clauss, 200–400 mg/dL): proteína de fase aguda (sobe na inflamação e na gestação). É o primeiro fator a atingir níveis críticos na hemorragia maciça. <b>&lt; 150–200 mg/dL com sangramento</b> indica reposição (crioprecipitado ou concentrado de fibrinogênio). Fibrinogênio normal ou alto não exclui CIVD na sepse (pode estar "normal" por estar consumindo a partir de um valor muito alto); queda seriada é significativa.</li>
+        <li><b>D-dímero</b> (&lt; 500 ng/mL FEU): produto de degradação da fibrina estabilizada; indica que houve formação e lise de fibrina. Alto valor preditivo negativo para TEV em pacientes ambulatoriais de baixa probabilidade; elevado inespecificamente em quase todo paciente de UTI (inflamação, cirurgia, trauma, idade, câncer, gestação, LRA). Muito alto (&gt; 5–10 vezes) sugere CIVD, TEV extenso, dissecção de aorta, hiperfibrinólise.</li>
+        <li><b>Plaquetas</b>: ver capítulo Hemograma. Contagem normal não garante função (antiagregantes, uremia, circulação extracorpórea, hipotermia).</li>
+        <li><b>Antitrombina</b> (80–120%): consumida na CIVD e na sepse; baixa em síndrome nefrótica, hepatopatia, ECMO e uso prolongado de heparina; deficiência causa "resistência à heparina" (necessidade de doses altas de HNF).</li>
+        <li><b>Anti-Xa</b>: mede a atividade anticoagulante da heparina (HNF ou HBPM) e, com calibradores específicos, dos inibidores do Xa (rivaroxabana, apixabana, edoxabana). Detalhes na seção 6.</li></ul>
+        <p><b>Interpretação por padrão:</b></p>
+        <table><tr><th>TP</th><th>TTPa</th><th>Plaquetas</th><th>Fibrinogênio</th><th>Pensar em</th></tr>
+        <tr><td>↑</td><td>normal</td><td>normal</td><td>normal</td><td>Varfarina, deficiência de vitamina K, hepatopatia inicial, deficiência de VII, inibidores do Xa</td></tr>
+        <tr><td>normal</td><td>↑</td><td>normal</td><td>normal</td><td>Heparina, dabigatrana, hemofilia/von Willebrand, anticoagulante lúpico, deficiência de XII, contaminação</td></tr>
+        <tr><td>↑</td><td>↑</td><td>normal</td><td>normal/↓</td><td>Hepatopatia, deficiência de vitamina K grave, varfarina em excesso, heparina em dose alta, deficiência de X, V, II</td></tr>
+        <tr><td>↑</td><td>↑</td><td>↓</td><td>↓</td><td>CIVD, hemorragia maciça com diluição, insuficiência hepática grave</td></tr>
+        <tr><td>normal</td><td>normal</td><td>↓</td><td>normal</td><td>Trombocitopenia isolada (sepse, TIH, drogas, PTI, PTT), consumo</td></tr>
+        <tr><td>normal</td><td>normal</td><td>normal</td><td>normal</td><td>Com sangramento: disfunção plaquetária, von Willebrand leve, deficiência de XIII, hiperfibrinólise, causa cirúrgica/vascular</td></tr></table>` },
+
+      { h: '3. Coagulação na cirrose e na uremia', html: `<p><b>Cirrose.</b> A hepatopatia reduz tanto os fatores pró-coagulantes (II, V, VII, IX, X, XI, fibrinogênio) quanto os anticoagulantes naturais (proteínas C e S, antitrombina), enquanto o fator VIII e o fator de von Willebrand estão elevados. O resultado é uma <b>hemostasia reequilibrada</b>, frágil, que pode pender para sangramento ou para trombose (trombose de veia porta, TEV). O INR elevado <b>não</b> prediz sangramento em procedimentos e não deve ser corrigido com plasma antes de procedimentos de baixo risco (paracentese, toracocentese, cateter central guiado por US): o plasma aumenta volume e pressão portal sem benefício (AASLD 2021). Plaquetas &lt; 50.000 e fibrinogênio &lt; 100–120 mg/dL associam-se mais a sangramento. Os testes viscoelásticos mostram geração de coágulo frequentemente normal e reduzem transfusões quando usados para guiar procedimentos. Cirróticos também precisam de profilaxia de TEV.</p>
+        <p><b>Uremia.</b> Disfunção plaquetária (alteração da adesão e da agregação) com contagem e coagulograma normais. Tratamento do sangramento urêmico: diálise, correção da anemia (Ht &gt; 30% melhora a interação plaqueta-parede), <b>desmopressina 0,3 mcg/kg EV</b> (efeito em 1 h, dura 4–8 h, taquifilaxia), estrogênios conjugados (efeito em dias), crioprecipitado.</p>` },
+
+      { h: '4. CIVD e coagulopatia induzida pela sepse', html: `<p><b>Fisiopatologia.</b> A coagulação intravascular disseminada é a ativação sistêmica e desregulada da coagulação, desencadeada por sepse (a causa mais comum), trauma grave, neoplasias (leucemia promielocítica aguda, adenocarcinomas mucinosos), complicações obstétricas (descolamento de placenta, embolia amniótica, HELLP), pancreatite, hemólise intravascular, aneurismas grandes, picadas de serpentes, queimaduras. Na sepse, citocinas e padrões de patógenos induzem fator tecidual em monócitos e endotélio, reduzem os anticoagulantes naturais (antitrombina, proteína C ativada, trombomodulina) e inibem a fibrinólise (PAI-1 alto): predomina a <b>formação de microtrombos</b> com isquemia e disfunção orgânica (fenótipo trombótico, "antifibrinolítico"). Em outras causas (leucemia promielocítica, trauma, obstétrica, aneurisma), a fibrinólise está exacerbada e predomina o <b>sangramento</b> (fenótipo hiperfibrinolítico). Com o consumo de plaquetas e fatores, o paciente pode sangrar e trombosar ao mesmo tempo.</p>
+        <p><b>Escore ISTH de CIVD franca</b> (só em paciente com condição de base associada):</p>
+        <ul><li><b>Plaquetas</b>: &gt; 100.000 = 0; 50.000–100.000 = 1; &lt; 50.000 = 2.</li>
+        <li><b>Marcador de fibrina (D-dímero)</b>: sem aumento = 0; aumento moderado = 2; aumento forte = 3 (os cortes dependem do ensaio; na prática, moderado ~ acima do normal até 10 vezes, forte &gt; 10 vezes).</li>
+        <li><b>Prolongamento do TP</b>: &lt; 3 s = 0; 3–6 s = 1; &gt; 6 s = 2.</li>
+        <li><b>Fibrinogênio</b>: ≥ 100 mg/dL = 0; &lt; 100 = 1.</li>
+        <li><b>≥ 5 = CIVD franca</b> (repetir diariamente); &lt; 5 sugere CIVD não franca, repetir em 1–2 dias.</li></ul>
+        <p><b>Escore de coagulopatia induzida pela sepse (SIC, ISTH 2019)</b>, para identificar a fase precoce, na qual o tratamento anticoagulante teria mais chance de benefício (ainda em estudo):</p>
+        <ul><li><b>INR</b>: ≤ 1,2 = 0; &gt; 1,2 = 1; &gt; 1,4 = 2.</li>
+        <li><b>Plaquetas</b>: ≥ 150.000 = 0; 100.000–150.000 = 1; &lt; 100.000 = 2.</li>
+        <li><b>SOFA</b> (soma de respiratório, cardiovascular, hepático e renal): 0 = 0; 1 = 1; ≥ 2 = 2.</li>
+        <li><b>SIC ≥ 4</b> (com a soma de INR + plaquetas &gt; 2) = coagulopatia induzida pela sepse.</li></ul>
+        <p><b>Manejo laboratorial da CIVD</b>: tratar a causa (antibiótico e controle do foco, evacuação uterina, tratamento da leucemia promielocítica com ácido transretinoico). Reposição apenas em quem sangra ou vai a procedimento invasivo: plaquetas se &lt; 50.000 (&lt; 20.000 sem sangramento), plasma 15–20 mL/kg se TP/TTPa &gt; 1,5 × normal, crioprecipitado ou concentrado de fibrinogênio se fibrinogênio &lt; 150 mg/dL. Antifibrinolíticos contraindicados no fenótipo trombótico (sepse); considerar no hiperfibrinolítico com sangramento. Heparina profilática mantida se não houver sangramento; plena se trombose predominante (púrpura fulminante, isquemia de extremidades).</p>
+        <p><b>Diferencial com microangiopatias trombóticas</b>: na PTT e na SHU, o TP, o TTPa e o fibrinogênio costumam ser <b>normais</b> (a ativação é plaquetária), com plaquetopenia, esquizócitos e LDH alta; na CIVD, os tempos estão alargados e o fibrinogênio baixo.</p>` },
+
+      { h: '5. Testes viscoelásticos: ROTEM e TEG', html: `<p><b>Princípio.</b> Os testes viscoelásticos avaliam a formação, a firmeza e a lise do coágulo em <b>sangue total</b>, à beira do leito, em tempo real (primeiros resultados em 5–10 min), incorporando a contribuição das plaquetas, do fibrinogênio e da fibrinólise. São recomendados pela diretriz europeia de trauma (2023) e em cirurgia cardíaca e transplante hepático para <b>guiar a transfusão</b>, reduzindo o uso de hemocomponentes; no trauma, o ITACTIC (2021) não mostrou diferença de desfecho em relação a protocolos de testes convencionais bem aplicados.</p>
+        <p><b>Parâmetros (equivalência TEG / ROTEM):</b></p>
+        <ul><li><b>Tempo de reação R (TEG) / tempo de coagulação CT (ROTEM)</b>: tempo até o início da formação do coágulo; reflete os <b>fatores de coagulação</b>. Prolongado = deficiência de fatores (diluição, varfarina, hepatopatia) ou heparina.</li>
+        <li><b>K e ângulo alfa (TEG) / CFT e ângulo alfa (ROTEM)</b>: velocidade de formação do coágulo; reflete o <b>fibrinogênio</b> (e plaquetas).</li>
+        <li><b>Amplitude máxima MA (TEG) / firmeza máxima MCF (ROTEM)</b>, e amplitudes precoces (A5, A10 no ROTEM): força do coágulo; reflete <b>plaquetas (~ 80%) e fibrinogênio (~ 20%)</b>.</li>
+        <li><b>LY30 (TEG) / ML ou LI30 (ROTEM)</b>: porcentagem de lise do coágulo; avalia <b>fibrinólise</b>.</li></ul>
+        <p><b>Ensaios do ROTEM</b>: <b>EXTEM</b> (ativação pelo fator tecidual, via extrínseca), <b>INTEM</b> (ativação por contato, via intrínseca, sensível à heparina), <b>FIBTEM</b> (EXTEM com citocalasina D, que inibe as plaquetas: isola a contribuição do <b>fibrinogênio</b>), <b>HEPTEM</b> (INTEM com heparinase: comparado ao INTEM, identifica efeito de heparina), <b>APTEM</b> (EXTEM com aprotinina ou ácido tranexâmico: correção da lise confirma hiperfibrinólise). No TEG: caulim, TEG rápido (r-TEG), heparinase e functional fibrinogen.</p>
+        <p><b>Algoritmo prático</b> (sangramento ativo, valores aproximados; use os do seu aparelho e protocolo):</p>
+        <ul><li><b>FIBTEM A5 &lt; 8–10 mm</b> (MCF &lt; 10) → <b>fibrinogênio</b>: concentrado 25–50 mg/kg ou crioprecipitado (1 U/10 kg).</li>
+        <li><b>EXTEM A5 &lt; 35 mm com FIBTEM normal</b> → <b>plaquetas</b> (1 dose de adulto).</li>
+        <li><b>EXTEM CT &gt; 80 s</b> (com FIBTEM normal) → <b>fatores</b>: plasma 15–20 mL/kg ou CCP 20–25 UI/kg (CCP preferido em reversão de varfarina).</li>
+        <li><b>INTEM CT prolongado com HEPTEM normal</b> → <b>efeito de heparina</b>: protamina.</li>
+        <li><b>ML &gt; 15% (ROTEM) ou LY30 &gt; 3–7,5% (TEG)</b>, ou APTEM corrigindo EXTEM → <b>hiperfibrinólise</b>: <b>ácido tranexâmico 1 g</b>.</li>
+        <li>TEG: R &gt; 10 min → plasma; ângulo &lt; 45° ou K &gt; 3 min → crioprecipitado/fibrinogênio; MA &lt; 50 mm → plaquetas; LY30 &gt; 3% → ácido tranexâmico.</li>
+        <li><b>Hipercoagulabilidade</b> (MA/MCF elevadas, CT curto): comum após trauma e cirurgia, associada a TEV; não há conduta validada além da profilaxia adequada.</li></ul>
+        <p><b>Limitações</b>: não detectam bem o efeito de antiagregantes (exceto com módulos específicos de agregação, como platelet mapping e ROTEM platelet), de von Willebrand, de inibidores do Xa em doses baixas, nem a hipotermia (as amostras são aquecidas a 37 °C, salvo ajuste); exigem treinamento e controle de qualidade.</p>` },
+
+      { h: '6. Monitorização de anticoagulantes', html: `<ul><li><b>Heparina não fracionada (HNF) em dose plena</b>: <b>TTPa 1,5–2,5 vezes o controle</b> (o alvo exato depende do reagente; idealmente calibrado para anti-Xa 0,3–0,7 UI/mL) ou <b>anti-Xa 0,3–0,7 UI/mL</b> (preferido quando o TTPa é pouco confiável: anticoagulante lúpico, fator VIII muito alto na inflamação, deficiência de fator XII, "resistência à heparina", ECMO). Medir 6 h após início ou mudança de dose. Plaquetas a cada 2–3 dias (TIH).</li>
+        <li><b>Heparina de baixo peso molecular (enoxaparina)</b>: não altera significativamente TP/TTPa. Monitorar <b>anti-Xa 4 h após a 3ª–4ª dose</b> em situações especiais: obesidade extrema, peso &lt; 40–50 kg, insuficiência renal (ClCr &lt; 30), gestação, crianças, sangramento ou trombose em uso. Alvo terapêutico (dose 12/12 h) <b>0,5–1,0 UI/mL</b>; dose única diária 1,0–2,0; profilático 0,2–0,5. Acumula na insuficiência renal: ajuste (1 mg/kg 1×/dia se ClCr &lt; 30).</li>
+        <li><b>Varfarina</b>: INR 2–3 (2,5–3,5 em próteses mecânicas mitrais e algumas situações de alto risco).</li>
+        <li><b>Dabigatrana</b>: TT normal exclui nível significativo; TTPa prolongado sugere presença (normal não exclui); quantificação por tempo de trombina diluído ou tempo de ecarina.</li>
+        <li><b>Rivaroxabana, apixabana, edoxabana</b>: TP pode estar prolongado (rivaroxabana mais) ou normal; <b>anti-Xa com calibrador específico</b> quantifica; anti-Xa calibrado para heparina, se normal, praticamente exclui nível relevante.</li>
+        <li><b>Argatrobana e bivalirudina</b> (TIH, ECMO): TTPa 1,5–3 vezes o basal (argatrobana prolonga também o INR: atenção na transição para varfarina).</li>
+        <li><b>Fondaparinux</b>: anti-Xa calibrado para fondaparinux (raramente necessário).</li>
+        <li><b>Antiagregantes</b>: testes de função plaquetária (VerifyNow, agregometria, PFA-100, platelet mapping) em situações específicas (neurocirurgia de urgência, cirurgia cardíaca).</li></ul>` },
+
+      { h: '7. Armadilhas', html: `<p><b>1. Corrigir INR com plasma antes de procedimentos no cirrótico.</b> Não reduz sangramento e aumenta a pressão portal.</p>
+        <p><b>2. Achar que coagulograma normal exclui coagulopatia.</b> Não avalia plaquetas, fibrinólise, hipotermia, acidose nem cálcio. Use viscoelásticos e corrija a tríade letal.</p>
+        <p><b>3. Coletar o coagulograma em tubo mal preenchido ou de cateter heparinizado.</b> Tempos falsamente prolongados.</p>
+        <p><b>4. Considerar fibrinogênio "normal" como ausência de consumo.</b> Na sepse, o basal é alto; veja a tendência.</p>
+        <p><b>5. Usar D-dímero na UTI para "excluir" TEV.</b> Quase sempre elevado.</p>
+        <p><b>6. Transfundir plasma para corrigir números sem sangramento.</b> Reposição só em sangramento ou procedimento de risco.</p>
+        <p><b>7. Interpretar TTPa prolongado do anticoagulante lúpico como risco de sangramento.</b> É protrombótico.</p>
+        <p><b>8. Monitorar HNF só pelo TTPa na inflamação intensa ou na ECMO.</b> Use anti-Xa.</p>
+        <p><b>9. Dar ácido tranexâmico na CIVD da sepse.</b> O fenótipo é trombótico; antifibrinolítico pode piorar a microtrombose.</p>
+        <p><b>10. Esquecer o cálcio iônico na hemorragia maciça.</b> &lt; 0,9 mmol/L prejudica a coagulação; reponha (citrato das transfusões).</p>
+        <p><b>11. Confundir CIVD com PTT.</b> Na PTT os tempos e o fibrinogênio são normais; plasmaférese urgente.</p>
+        <p><b>12. Esquecer a deficiência de vitamina K no paciente em jejum com antibiótico.</b> INR alargado isolado: vitamina K 10 mg EV.</p>` },
+
+      { h: '8. Tabela de referência', html: `<table><tr><th>Item</th><th>Referência e interpretação</th></tr>
+        <tr><td>TP / INR</td><td>10–13 s / 0,8–1,2; varfarina 2–3</td></tr>
+        <tr><td>TTPa</td><td>25–35 s; relação &lt; 1,2–1,3; HNF 1,5–2,5× controle</td></tr>
+        <tr><td>Tempo de trombina</td><td>14–21 s</td></tr>
+        <tr><td>Fibrinogênio</td><td>200–400 mg/dL; repor se &lt; 150–200 com sangramento</td></tr>
+        <tr><td>D-dímero</td><td>&lt; 500 ng/mL FEU (corte ajustado à idade: idade × 10 acima de 50 anos)</td></tr>
+        <tr><td>Antitrombina</td><td>80–120%</td></tr>
+        <tr><td>Anti-Xa HNF</td><td>0,3–0,7 UI/mL</td></tr>
+        <tr><td>Anti-Xa enoxaparina</td><td>0,5–1,0 (12/12 h), 1,0–2,0 (1×/dia), 0,2–0,5 (profilaxia), 4 h após 3ª–4ª dose</td></tr>
+        <tr><td>Escore ISTH CIVD</td><td>Plaquetas (0–2) + D-dímero (0–3) + TP (0–2) + fibrinogênio (0–1); ≥ 5 = CIVD franca</td></tr>
+        <tr><td>Escore SIC</td><td>INR (0–2) + plaquetas (0–2) + SOFA 4 órgãos (0–2); ≥ 4 = SIC</td></tr>
+        <tr><td>ROTEM fibrinogênio</td><td>FIBTEM A5 &lt; 8–10 mm → fibrinogênio 25–50 mg/kg ou crio 1 U/10 kg</td></tr>
+        <tr><td>ROTEM plaquetas</td><td>EXTEM A5 &lt; 35 com FIBTEM normal → plaquetas</td></tr>
+        <tr><td>ROTEM fatores</td><td>EXTEM CT &gt; 80 s → plasma 15–20 mL/kg ou CCP 20–25 UI/kg</td></tr>
+        <tr><td>ROTEM heparina</td><td>INTEM CT longo + HEPTEM normal → protamina</td></tr>
+        <tr><td>Hiperfibrinólise</td><td>ML &gt; 15% (ROTEM) / LY30 &gt; 3–7,5% (TEG) → ácido tranexâmico 1 g</td></tr>
+        <tr><td>TEG</td><td>R &gt; 10 min plasma; ângulo &lt; 45° crio; MA &lt; 50 mm plaquetas</td></tr>
+        <tr><td>Uremia com sangramento</td><td>Desmopressina 0,3 mcg/kg EV; diálise; Ht &gt; 30%</td></tr></table>` },
+    ],
+  },
 ];
