@@ -1519,4 +1519,117 @@ export const CADERNO = [
         <tr><td>Metas de perfusão</td><td>PAM ≥ 65; TEC ≤ 3 s; lactato em queda (≥ 10–20% em 2 h); diurese ≥ 0,5 mL/kg/h; SvcO₂ ≥ 70%; ΔPCO₂ ≤ 6</td></tr></table>` },
     ],
   },
+  // ======================================================================
+  // PILAR 2 · EXAMES POR HIPÓTESE: DISPNEIA/HIPOXEMIA AGUDA
+  // ======================================================================
+  {
+    id: 'cad-exames-dispneia', grupo: PILARES[1].grupo, titulo: 'Dispneia/hipoxemia aguda', atualizado: '10/12/2026',
+    ref: 'Lichtenstein DA, Mezière GA. BLUE protocol (Chest 2008); Definição global de SDRA (Matthay MA et al., AJRCCM 2024); ESC 2023 Focused Update e ESC 2021 Heart Failure Guidelines; AHA/ACC TEP 2026; ESC 2019 TEP (escores de Wells, Genebra, PERC, YEARS, D-dímero ajustado à idade); IDSA/ATS CAP 2019 e ATS 2025 update; GOLD 2025–2026 (exacerbação de DPOC); GINA 2025 (asma); Wagner PD (fisiopatologia da troca gasosa); West JB, Respiratory Physiology; Marino, The ICU Book, 4ª ed.; Tratado de Medicina Intensiva AMIB.',
+    secoes: [
+      { h: 'Como usar este capítulo', html: `<p><b>Dispneia</b> é a sensação subjetiva de desconforto respiratório; <b>hipoxemia</b> é a redução objetiva da PaO₂ (&lt; 60 mmHg, ou SpO₂ &lt; 90% em ar ambiente). As duas frequentemente coexistem, mas não são sinônimos: há dispneia sem hipoxemia (acidose metabólica, anemia, ansiedade, fraqueza neuromuscular inicial, obstrução de via aérea alta antes da falência) e hipoxemia sem dispneia (shunt crônico, pacientes sedados). O objetivo do capítulo é transformar a queixa em um <b>mecanismo de troca gasosa</b> e depois em uma <b>doença</b>, com a menor sequência de exames possível. A gasometria, o RX de tórax e o <b>US pulmonar e cardíaco</b> resolvem a maioria dos casos na primeira hora; a TC e os biomarcadores refinam.</p>
+        <p>O manejo detalhado (oxigenoterapia, VNI, cateter nasal de alto fluxo, ventilação) está nos capítulos IRpA/SDRA e Ventilação mecânica do Caderno 1.</p>` },
+
+      { h: '1. Fisiopatologia: os cinco mecanismos de hipoxemia', html: `<p>A PaO₂ depende da oferta de O₂ ao alvéolo e da passagem do O₂ do alvéolo para o capilar. O <b>gradiente alvéolo-arterial (A-a)</b> separa as causas "pulmonares" das "extrapulmonares":</p>
+        <p><b>PAO₂ = FiO₂ × (Patm − PH₂O) − PaCO₂/R</b>, ao nível do mar = FiO₂ × 713 − PaCO₂/0,8. Em ar ambiente: PAO₂ ≈ 150 − 1,25 × PaCO₂. <b>Gradiente A-a = PAO₂ − PaO₂</b>. Normal em ar ambiente ≈ (idade/4) + 4, ou &lt; 10–15 mmHg em jovens e até 25–30 em idosos. O gradiente aumenta com a FiO₂ e perde utilidade em FiO₂ alta; nessas situações use a relação PaO₂/FiO₂.</p>
+        <ul><li><b>1. Hipoventilação alveolar</b> (gradiente A-a <b>normal</b>, PaCO₂ alta): depressão do centro respiratório (opioides, sedativos, AVC de tronco), doença neuromuscular (Guillain-Barré, miastenia, ELA, miopatias, fraqueza adquirida na UTI), parede torácica (cifoescoliose, obesidade-hipoventilação), fadiga muscular. Corrige facilmente com O₂, mas o O₂ não trata a causa e pode piorar a hipercapnia.</li>
+        <li><b>2. Baixa FiO₂ inspirada</b> (gradiente normal, PaCO₂ normal ou baixa): altitude, falha no fornecimento de gás, ambiente com combustão.</li>
+        <li><b>3. Desequilíbrio ventilação/perfusão (V/Q)</b> (gradiente <b>aumentado</b>, corrige com O₂): o mecanismo mais comum. Áreas com V/Q baixo (ventilação reduzida e perfusão mantida): DPOC, asma, pneumonia em fase inicial, atelectasia parcial, edema intersticial. Áreas com V/Q alto (espaço morto): TEP, hipovolemia, PEEP excessiva. A hipoxemia responde a aumentos modestos de FiO₂.</li>
+        <li><b>4. Shunt</b> (gradiente <b>aumentado</b>, <b>não corrige</b> com O₂): sangue que passa por alvéolos não ventilados (V/Q = 0): consolidação, colapso, edema alveolar (SDRA, EAP), ou shunt anatômico (forame oval patente com hipertensão de AD, malformações arteriovenosas, síndrome hepatopulmonar). Com shunt &gt; 30%, mesmo FiO₂ 100% não eleva a PaO₂ de forma relevante. O tratamento é <b>recrutar</b> (PEEP, posição prona) e não apenas aumentar a FiO₂.</li>
+        <li><b>5. Distúrbio de difusão</b> (gradiente aumentado, corrige com O₂, piora com exercício): doenças intersticiais, enfisema; isoladamente raro como causa de hipoxemia grave em repouso.</li></ul>
+        <p>A <b>PvO₂ baixa</b> (débito cardíaco baixo, anemia, consumo alto) amplifica qualquer efeito de shunt e V/Q: no choque cardiogênico, a hipoxemia piora sem mudança pulmonar. Por isso a SpO₂ melhora quando a perfusão melhora.</p>
+        <p><b>Teste prático do O₂ a 100%:</b> se a PaO₂ sobe muito (&gt; 300–400 mmHg com FiO₂ 1,0), o mecanismo é V/Q ou hipoventilação; se sobe pouco, é shunt. A relação <b>SpO₂/FiO₂</b> (S/F) substitui a P/F quando não há gasometria (S/F ≤ 315 ≈ P/F ≤ 300, válida com SpO₂ ≤ 97%), e foi incorporada à definição global de SDRA de 2024.</p>` },
+
+      { h: '2. Avaliação clínica que orienta os exames', html: `<p><b>Sinais de gravidade (indicação de UTI e suporte imediato):</b> FR &gt; 30 ou &lt; 8, uso de musculatura acessória, respiração paradoxal (abdome que afunda na inspiração: fadiga diafragmática), incapacidade de falar frases, SpO₂ &lt; 90% com O₂, cianose, rebaixamento ou agitação, instabilidade hemodinâmica, silêncio auscultatório na asma, estridor.</p>
+        <p><b>Pistas por diagnóstico:</b></p>
+        <ul><li><b>Início súbito (minutos)</b>: TEP, pneumotórax, EAP hipertensivo ("flash"), anafilaxia, aspiração de corpo estranho, arritmia, IAM com insuficiência mitral aguda.</li>
+        <li><b>Horas a dias</b>: pneumonia, exacerbação de DPOC ou asma, insuficiência cardíaca descompensada, SDRA, derrame pleural.</li>
+        <li><b>Febre, tosse produtiva, crepitações localizadas</b>: pneumonia.</li>
+        <li><b>Ortopneia, dispneia paroxística noturna, B3, estase jugular, edema, crepitações bibasais</b>: insuficiência cardíaca.</li>
+        <li><b>Sibilos</b>: asma, DPOC, mas também "asma cardíaca" no EAP, anafilaxia e obstrução central.</li>
+        <li><b>Estridor</b> (inspiratório): obstrução de via aérea alta (edema de glote, angioedema, corpo estranho, epiglotite, pós-extubação) &mdash; emergência de via aérea, não de exames.</li>
+        <li><b>Murmúrio abolido unilateral</b>: pneumotórax, derrame volumoso, atelectasia por intubação seletiva ou rolha.</li>
+        <li><b>Taquicardia, pulmões limpos, fator de risco para TEV</b>: TEP.</li>
+        <li><b>Taquipneia com pulmões limpos e SpO₂ normal</b>: acidose metabólica (respiração de Kussmaul: CAD, sepse, intoxicação por salicilato ou metanol, uremia), anemia, ansiedade (diagnóstico de exclusão).</li>
+        <li><b>Fraqueza ascendente, disfagia, ptose, voz anasalada</b>: doença neuromuscular (medir capacidade vital).</li></ul>
+        <p><b>No paciente em ventilação mecânica com piora súbita</b>, use o mnemônico <b>DOPE</b>: <b>D</b>eslocamento do tubo (seletivo, extubação), <b>O</b>bstrução (rolha, tubo dobrado, mordida), <b>P</b>neumotórax, <b>E</b>quipamento (circuito, ventilador, fonte de O₂); e acrescente auto-PEEP, broncoespasmo, assincronia e TEP. Desconecte e ventile com bolsa-válvula com O₂ 100% enquanto avalia.</p>` },
+
+      { h: '3. Exames de rotina', html: `<ul><li><b>Oximetria de pulso contínua</b>, com atenção às limitações: má perfusão e vasoconstrição (sinal ruim), esmalte, movimento, carboxiemoglobina (falsamente normal: CO-oximetria se suspeita de intoxicação por CO), metemoglobinemia (SpO₂ fixa ~ 85%), e <b>superestimação em pele mais pigmentada</b> (hipoxemia oculta: confirmar com gasometria quando SpO₂ 88–94%).</li>
+        <li><b>Gasometria arterial</b>: PaO₂, P/F, PaCO₂ (hipercapnia aguda: pH &lt; 7,35 com bicarbonato pouco alterado; crônica: bicarbonato elevado com pH próximo do normal; aguda sobre crônica: intermediário), pH, bicarbonato, lactato, gradiente A-a. Fórmulas de compensação no Caderno 3. A gasometria venosa basta para pH e tendência de PaCO₂ (PvCO₂ ~ 4–6 mmHg acima da arterial; venosa normal exclui hipercapnia arterial), mas não substitui a arterial para oxigenação.</li>
+        <li><b>RX de tórax</b> no leito (Caderno 4): consolidação, padrão intersticial ou alveolar bilateral, cardiomegalia, derrame, pneumotórax (no leito pode aparecer como sinal do sulco profundo), hiperinsuflação, posição de tubo e cateteres. Um RX normal no hipoxêmico grave sugere TEP, shunt intracardíaco, asma/DPOC, ou pneumotórax/consolidação não vistos no AP.</li>
+        <li><b>US pulmonar e cardíaco (protocolo BLUE)</b>: mais sensível que o RX para pneumotórax, derrame, consolidação e síndrome intersticial (seção 4).</li>
+        <li><b>ECG</b>: isquemia, arritmias (FA com resposta rápida), sobrecarga de VD (TEP), baixa voltagem (derrame pericárdico).</li>
+        <li><b>Hemograma</b> (anemia, leucocitose), <b>função renal e eletrólitos</b>, <b>glicemia</b>.</li>
+        <li><b>Troponina</b> e <b>BNP/NT-proBNP</b> conforme a suspeita (seção 5).</li>
+        <li>Pico de fluxo expiratório na asma (se o paciente consegue fazer), capacidade vital e pressões respiratórias máximas na doença neuromuscular.</li></ul>` },
+
+      { h: '4. US pulmonar: o protocolo BLUE', html: `<p>O <b>BLUE</b> (Bedside Lung Ultrasound in Emergency), de Lichtenstein, examina três pontos por hemitórax (BLUE superior, inferior e PLAPS, póstero-lateral) e, combinado com o US de compressão venosa, acertou o diagnóstico da insuficiência respiratória aguda em cerca de 90% dos casos. Os achados são:</p>
+        <ul><li><b>Deslizamento pleural</b> (lung sliding): movimento da linha pleural com a respiração. Presente exclui pneumotórax naquele ponto.</li>
+        <li><b>Linhas A</b>: reverberações horizontais da pleura; indicam pulmão aerado (normal, ou hiperinsuflado na asma/DPOC, ou pneumotórax se sem deslizamento).</li>
+        <li><b>Linhas B</b>: artefatos verticais em "cauda de cometa" que partem da pleura, chegam ao fundo da tela, apagam as linhas A e se movem com o deslizamento; ≥ 3 por espaço intercostal = síndrome intersticial naquela região.</li>
+        <li><b>Consolidação</b>: tecido com aspecto hepatizado, com broncograma aéreo dinâmico (pneumonia) ou estático (atelectasia).</li>
+        <li><b>Derrame pleural</b>: espaço anecoico acima do diafragma, com sinal do quadrilátero e sinal sinusoide.</li>
+        <li><b>Ponto pulmonar</b> (lung point): transição entre deslizamento e ausência dele; patognomônico de pneumotórax.</li></ul>
+        <p><b>Perfis e diagnósticos:</b></p>
+        <ul><li><b>Perfil B</b> (linhas B bilaterais anteriores com deslizamento): <b>edema pulmonar hemodinâmico</b> (EAP cardiogênico), confirmado por VE disfuncionante, VCI pletórica e BNP alto.</li>
+        <li><b>Perfil B'</b> (linhas B sem deslizamento) ou <b>perfil A/B</b> (assimétrico), <b>perfil C</b> (consolidações anteriores) ou <b>perfil A com PLAPS</b> (consolidação ou derrame posterior): <b>pneumonia</b>.</li>
+        <li><b>Perfil A sem deslizamento com ponto pulmonar</b>: <b>pneumotórax</b>.</li>
+        <li><b>Perfil A com deslizamento + TVP</b> no US venoso: <b>TEP</b>.</li>
+        <li><b>Perfil A com deslizamento, sem TVP, sem PLAPS</b>: <b>asma ou DPOC</b> (ou outras causas sem alteração pleural).</li></ul>
+        <p>Na <b>SDRA</b>, as linhas B são heterogêneas, com áreas poupadas, pleura irregular e espessada, consolidações subpleurais e posteriores, o que ajuda a distinguir do EAP cardiogênico (linhas B homogêneas, pleura fina, derrames bilaterais). O <b>escore de aeração pulmonar (LUS)</b>, de 0 a 36 em 12 regiões, quantifica a perda de aeração e acompanha recrutamento e desmame (Caderno 6).</p>` },
+
+      { h: '5. Exames específicos por hipótese', html: `<p><b>Pneumonia (comunitária, hospitalar ou associada à ventilação).</b></p>
+        <ul><li>RX ou TC de tórax (TC se RX duvidoso ou suspeita de complicação: abscesso, empiema, cavitação).</li>
+        <li><b>Hemoculturas</b> (2 pares) na pneumonia grave; <b>cultura de escarro</b> de boa qualidade ou <b>aspirado traqueal</b> no intubado (quantitativo ≥ 10⁵–10⁶ UFC/mL), lavado broncoalveolar (≥ 10⁴) quando indicado.</li>
+        <li><b>Antígenos urinários</b> de pneumococo e <i>Legionella</i> sorogrupo 1 na pneumonia grave.</li>
+        <li><b>Painel molecular respiratório</b> (influenza A/B, SARS-CoV-2, VSR e outros vírus; alguns incluem <i>Mycoplasma</i>, <i>Chlamydophila</i> e <i>Legionella</i>): define antiviral e precaução.</li>
+        <li>Procalcitonina seriada para guiar a <b>duração</b> do antibiótico; não para iniciar.</li>
+        <li>Imunossuprimidos: galactomanana sérica e no LBA (aspergilose), beta-D-glucana, PCR para <i>Pneumocystis</i> e CMV, pesquisa de BAAR e teste molecular para tuberculose (Xpert MTB/RIF) quando há suspeita.</li>
+        <li><b>Toracocentese</b> diagnóstica de derrame parapneumônico significativo (&gt; 1 cm na incidência em decúbito ou ao US): pH &lt; 7,2, glicose &lt; 60 mg/dL, LDH &gt; 1.000, Gram ou cultura positivos ou pus = derrame complicado/empiema → drenagem.</li>
+        <li>Escores de gravidade: CURB-65, PSI, e critérios IDSA/ATS para pneumonia grave (1 maior: choque com vasopressor ou VM; ou ≥ 3 menores: FR ≥ 30, P/F ≤ 250, infiltrado multilobar, confusão, ureia elevada, leucopenia, plaquetopenia, hipotermia, hipotensão com volume).</li></ul>
+        <p><b>Insuficiência cardíaca aguda / EAP.</b></p>
+        <ul><li><b>BNP &lt; 100 pg/mL ou NT-proBNP &lt; 300 pg/mL</b> tornam a IC aguda improvável (alto valor preditivo negativo). Para incluir: NT-proBNP &gt; 450 (&lt; 50 anos), &gt; 900 (50–75) e &gt; 1.800 pg/mL (&gt; 75 anos). Obesidade reduz o BNP; LRA, sepse, idade, TEP e FA o elevam.</li>
+        <li><b>Ecocardiograma</b>: FE, disfunção diastólica (E/e' &gt; 14), valvopatias agudas, derrame, VCI pletórica; POCUS: perfil B + VE ruim + VCI cheia.</li>
+        <li>ECG e <b>troponina</b> seriada (síndrome coronariana como gatilho), eletrólitos, função renal, TSH, hemograma (anemia como gatilho), gasometria (acidose e hipercapnia por fadiga).</li></ul>
+        <p><b>TEP.</b></p>
+        <ul><li><b>Probabilidade pré-teste</b> (Wells ou Genebra revisado); em baixa probabilidade, <b>PERC</b> negativo dispensa exames. Probabilidade não alta: <b>D-dímero</b>, com corte <b>ajustado à idade</b> (idade × 10 ng/mL FEU acima de 50 anos) ou pelo algoritmo YEARS (corte de 1.000 sem itens YEARS). D-dímero negativo exclui; positivo não confirma (eleva-se em idade, câncer, inflamação, gestação, pós-operatório, internados: pouco útil na UTI).</li>
+        <li>Probabilidade alta ou D-dímero positivo: <b>angio-TC de tórax</b>. Se contraindicação ao contraste: cintilografia V/Q (se RX normal) ou US de compressão venosa (TVP confirmada + quadro clínico = trata).</li>
+        <li><b>Instável</b>: <b>ecocardiograma à beira do leito</b> com sobrecarga de VD autoriza tratamento quando a angio-TC não é segura.</li>
+        <li><b>Estratificação</b> (categorias AHA/ACC 2026): troponina, BNP/NT-proBNP, relação VD/VE na TC ou eco, lactato, sPESI.</li>
+        <li>Gasometria: hipoxemia com hipocapnia e gradiente A-a aumentado (pode ser normal em 10–20%).</li></ul>
+        <p><b>Exacerbação de DPOC.</b> Gasometria arterial (hipercapnia aguda e acidose respiratória definem gravidade e indicação de VNI: pH &lt; 7,35 com PaCO₂ &gt; 45), RX de tórax (pneumonia, pneumotórax, IC), ECG, hemograma (eosinófilos &gt; 300 predizem resposta a corticoide), BNP se suspeita de IC, painel viral, escarro se purulento ou VNI/VM, D-dímero e angio-TC se piora sem causa (TEP em até 15–25% das exacerbações sem causa clara).</p>
+        <p><b>Asma aguda grave.</b> Pico de fluxo (&lt; 50% do previsto = grave; &lt; 33% = ameaçadora à vida). <b>Gasometria</b> se SpO₂ &lt; 92% ou grave: <b>PaCO₂ normal ou alta em asmático taquipneico é sinal de fadiga e falência iminente</b> (o esperado é hipocapnia). RX só se suspeita de complicação (pneumotórax, pneumomediastino, pneumonia) ou má resposta. K (cai com beta-2 agonista), lactato (sobe com salbutamol).</p>
+        <p><b>SDRA.</b> Definição global 2024: início em até 1 semana de um fator de risco, opacidades bilaterais (RX, TC ou US) não explicadas totalmente por derrame, atelectasia ou nódulos, edema não explicado principalmente por IC ou sobrecarga, e hipoxemia: <b>P/F ≤ 300 ou S/F ≤ 315</b> (com CNAF ≥ 30 L/min ou VNI/CPAP com PEEP ≥ 5 para não intubados; com qualquer PEEP para intubados). Exames para o fator de risco (pneumonia, sepse, aspiração, pancreatite, transfusão, trauma) e para excluir edema cardiogênico (eco, BNP). LBA se não há fator de risco claro: diferenciar pneumonia eosinofílica (eosinófilos &gt; 25%), hemorragia alveolar (lavados progressivamente mais hemorrágicos, macrófagos com hemossiderina), infecções oportunistas. Autoanticorpos (ANCA, anti-MBG, FAN) se suspeita de vasculite ou hemorragia alveolar.</p>
+        <p><b>Pneumotórax.</b> US (sem deslizamento, sem linhas B, ponto pulmonar) e RX (em pé ou semissentado; no decúbito, sinal do sulco profundo); TC se dúvida e estável. No hipertensivo, descomprimir sem esperar exames.</p>
+        <p><b>Derrame pleural volumoso.</b> US para quantificar e guiar a punção; toracocentese diagnóstica (critérios de Light: exsudato se proteína pleural/sérica &gt; 0,5, LDH pleural/sérica &gt; 0,6 ou LDH pleural &gt; 2/3 do limite superior sérico; em uso de diurético, gradiente de albumina sérico-pleural &gt; 1,2 g/dL sugere transudato).</p>
+        <p><b>Doença neuromuscular.</b> Capacidade vital seriada (&lt; 20 mL/kg ou queda &gt; 30%), PImax (&gt; −30 cmH₂O) e PEmax (&lt; 40) indicam falência iminente; gasometria (hipercapnia é tardia); eletroneuromiografia e líquor (dissociação albuminocitológica) na Guillain-Barré; anticorpos antirreceptor de acetilcolina e teste do gelo na miastenia.</p>
+        <p><b>Intoxicações e outros.</b> CO-oximetria (carboxiemoglobina, metemoglobina), salicilemia (alcalose respiratória com acidose metabólica), toxicológico; hemograma (anemia grave); gasometria com AG (acidose metabólica como causa de taquipneia).</p>` },
+
+      { h: '6. Armadilhas de interpretação', html: `<p><b>1. Considerar a SpO₂ normal como ventilação normal.</b> Com O₂ suplementar, a SpO₂ fica normal enquanto a PaCO₂ sobe. Gasometria em quem está sonolento, fadigado ou é retentor crônico.</p>
+        <p><b>2. Confiar na SpO₂ em pele pigmentada, má perfusão ou intoxicação por CO.</b> Confirme com gasometria e CO-oximetria.</p>
+        <p><b>3. Achar que PaCO₂ normal na crise de asma é tranquilizador.</b> É sinal de fadiga e falência iminente.</p>
+        <p><b>4. Aumentar só a FiO₂ no shunt.</b> Não funciona. Recrute com PEEP e prona.</p>
+        <p><b>5. Pedir D-dímero em paciente internado na UTI.</b> Quase sempre positivo e inútil. Vá à imagem conforme a probabilidade.</p>
+        <p><b>6. Excluir IC pelo BNP "normal" no obeso.</b> O BNP é menor na obesidade. Use eco.</p>
+        <p><b>7. Excluir pneumotórax pelo RX AP no leito.</b> Até metade dos pneumotórax anteriores não aparece. US ou TC.</p>
+        <p><b>8. Diagnosticar "broncoespasmo" e dar só broncodilatador a todo sibilante.</b> Pense em EAP, anafilaxia e obstrução central.</p>
+        <p><b>9. Chamar de SDRA toda opacidade bilateral com hipoxemia.</b> Exclua EAP cardiogênico e sobrecarga com eco e balanço.</p>
+        <p><b>10. Esperar a gasometria para indicar intubação.</b> A decisão é clínica (fadiga, rebaixamento, incapacidade de proteger a via aérea).</p>
+        <p><b>11. Atribuir taquipneia com pulmões limpos a ansiedade.</b> Antes, gasometria (acidose), hemograma (anemia) e investigação de TEP.</p>
+        <p><b>12. Confiar na SpO₂ e na gasometria na doença neuromuscular.</b> Alteram tarde. Meça a capacidade vital.</p>` },
+
+      { h: '7. Tabela de bolso', html: `<table><tr><th>Hipótese</th><th>Exames que confirmam ou orientam</th></tr>
+        <tr><td>Todos (rotina)</td><td>SpO₂, gasometria arterial (P/F, PaCO₂, A-a), RX de tórax, US pulmonar e cardíaco (BLUE), ECG, hemograma, eletrólitos, função renal</td></tr>
+        <tr><td>Gradiente A-a</td><td>PAO₂ = FiO₂ × 713 − PaCO₂/0,8; normal ≈ idade/4 + 4</td></tr>
+        <tr><td>Pneumonia</td><td>RX/TC, hemoculturas, escarro ou aspirado traqueal, antígenos urinários, painel viral, procalcitonina (duração), toracocentese se derrame</td></tr>
+        <tr><td>IC aguda/EAP</td><td>BNP &lt; 100 ou NT-proBNP &lt; 300 exclui; eco; perfil B no US; troponina; ECG</td></tr>
+        <tr><td>TEP</td><td>Wells/Genebra → PERC → D-dímero ajustado à idade → angio-TC; instável: eco à beira + US venoso</td></tr>
+        <tr><td>DPOC exacerbada</td><td>Gasometria (pH &lt; 7,35 e PaCO₂ &gt; 45 = VNI), RX, eosinófilos, painel viral; investigar TEP se sem causa</td></tr>
+        <tr><td>Asma grave</td><td>Pico de fluxo, gasometria (PaCO₂ normal/alta = falência), K, RX se complicação</td></tr>
+        <tr><td>SDRA</td><td>Opacidades bilaterais + P/F ≤ 300 ou S/F ≤ 315 + exclusão de edema cardiogênico (eco, BNP); LBA se sem fator de risco</td></tr>
+        <tr><td>Pneumotórax</td><td>US (sem deslizamento, ponto pulmonar); RX; TC se dúvida</td></tr>
+        <tr><td>Derrame pleural</td><td>US; toracocentese (critérios de Light; pH, glicose, LDH no parapneumônico)</td></tr>
+        <tr><td>Neuromuscular</td><td>CV &lt; 20 mL/kg, PImax &gt; −30, PEmax &lt; 40; ENMG, líquor, anticorpos</td></tr>
+        <tr><td>Intoxicação/outros</td><td>CO-oximetria, salicilemia, gasometria com AG, hemoglobina</td></tr></table>` },
+    ],
+  },
 ];
