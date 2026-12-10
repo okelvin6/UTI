@@ -1,5 +1,6 @@
 import { PHOTOS } from './photos.js';
 import { PROCEDURES } from './procedures.js';
+import { CADERNO, PILARES } from './caderno.js';
 // Guias de consulta rápida (texto próprio, resumido). RASCUNHO PARA ESTUDO: revisar com preceptor e protocolos locais.
 // Cada guia: id, titulo, grupo, ref, secoes [{h, html}] ; procedimentos têm material[] (checklist), passos[], complicacoes.
 
@@ -92,6 +93,7 @@ export const GUIDES = [
     ],
   },
 
+  ...CADERNO,
   ...PROCEDURES.map(p => ({ ...p, grupo: 'Procedimentos' })),
 ];
 
@@ -102,7 +104,8 @@ export function renderGuideList(main, esc, proc) {
   GUIDES.filter(g => (g.grupo === 'Procedimentos') === !!proc).forEach(g => (groups[g.grupo] ||= []).push(g));
   main.innerHTML = `<p class="warnbox">Resumos para estudo, revisados contra as referências citadas. Sempre siga o protocolo do serviço e o preceptor.</p>` +
     Object.entries(groups).map(([g, list]) => `<section class="card"><h3>${esc(g)}</h3><ul class="list">${list.map(x => `<li><a href="#/guia/${x.id}"><b>${esc(x.titulo)}</b></a></li>`).join('')}</ul></section>`).join('') +
-    (proc ? '' : `<section class="card"><h3>Em breve</h3><p class="muted">Caderno de estudos, exames por hipótese, laboratório, RX, TC, ultrassom e POCUS.</p></section>`);
+    (proc ? '' : `<section class="card"><h3>Caderno: próximos capítulos</h3>${PILARES.map(p => { const feitos = new Set(CADERNO.filter(c => c.grupo === p.grupo).map(c => c.titulo.toLowerCase()));
+      const falta = p.temas.filter(t => !feitos.has(t.toLowerCase())); return falta.length ? `<p><b>${esc(p.grupo)}</b><br><span class="muted">${falta.map(esc).join(' · ')}</span></p>` : ''; }).join('')}</section>`);
 }
 export function renderGuide(main, esc, id) {
   const g = GUIDES.find(x => x.id === id); if (!g) { main.innerHTML = '<p class="card">Não encontrado.</p>'; return null; }
@@ -127,7 +130,7 @@ export function renderGuide(main, esc, id) {
   else if (g.complicacoes) html += `<section class="card"><h3>Complicações e cuidados</h3><p>${esc(g.complicacoes)}</p></section>`;
   if (isProc) html += `<p class="warnbox">Rascunho de estudo: revise com o preceptor e siga o protocolo do serviço.</p>`;
   if (g.secoes) html += g.secoes.map(s => `<section class="card guide"><h3>${esc(s.h)}</h3>${s.html}</section>`).join('');
-  html += `<p class="muted small">Referências: ${esc(g.ref)}</p>`;
+  html += `<p class="muted small">${g.atualizado ? `Atualizado em ${esc(g.atualizado)}. ` : ''}Referências: ${esc(g.ref)}</p>`;
   main.innerHTML = html;
   main.querySelectorAll('.checklist input').forEach(cb => cb.onchange = () => {
     const on = [...main.querySelectorAll('.checklist input:checked')].map(x => +x.dataset.i);
