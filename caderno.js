@@ -2597,4 +2597,86 @@ export const CADERNO = [
         <tr><td>PBE</td><td>Neutrófilos no líquido ascítico ≥ 250/mm³</td></tr></table>` },
     ],
   },
+  // ======================================================================
+  // PILAR 3 · LABORATÓRIO: ENZIMAS CARDÍACAS E PEPTÍDEOS NATRIURÉTICOS
+  // ======================================================================
+  {
+    id: 'cad-lab-cardiaco', grupo: PILARES[2].grupo, titulo: 'Enzimas cardíacas e peptídeos natriuréticos', atualizado: '10/12/2026',
+    ref: 'Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (Circulation/Eur Heart J 2018); ESC 2023 Guidelines for ACS; 2021 AHA/ACC Chest Pain Guideline; IFCC Task Force on Clinical Applications of Cardiac Bio-Markers (troponina de alta sensibilidade); Januzzi JL et al. (NT-proBNP, ICON-RELOADED, JACC 2018); Mueller C et al. Heart Failure Association practical guidance on natriuretic peptides (Eur J Heart Fail 2019); ESC 2021/2023 Heart Failure Guidelines; Bozkurt B et al. Universal Definition of HF (2021); AHA/ACC TEP 2026; Sandoval Y, Jaffe AS (lesão miocárdica e IAM tipo 2, JACC 2019); Marino, The ICU Book, 4ª ed.; Tratado de Medicina Intensiva AMIB.',
+    secoes: [
+      { h: 'Como usar este capítulo', html: `<p>Troponinas e peptídeos natriuréticos estão entre os exames mais pedidos e mais mal interpretados na UTI. A troponina de alta sensibilidade detecta lesão miocárdica com extrema sensibilidade, mas <b>lesão miocárdica não é sinônimo de infarto</b>, e a maioria das elevações em pacientes críticos não decorre de trombose coronária. Os peptídeos natriuréticos (BNP e NT-proBNP) refletem estiramento ventricular e são excelentes para <b>excluir</b> insuficiência cardíaca, mas sobem em sepse, TEP, LRA, FA e idade. Este capítulo trata da biologia, cinética, pontos de corte e interpretação desses marcadores, além da CK-MB e da mioglobina (hoje de uso restrito). O raciocínio diagnóstico da dor torácica está no Caderno 2.</p>` },
+
+      { h: '1. Troponinas: biologia e métodos', html: `<p>As troponinas formam o complexo regulador da contração no filamento fino do sarcômero: <b>troponina C</b> (liga cálcio; idêntica no músculo esquelético e cardíaco), <b>troponina I</b> (inibe a interação actina-miosina) e <b>troponina T</b> (fixa o complexo à tropomiosina). As isoformas cardíacas de I (<b>cTnI</b>) e T (<b>cTnT</b>) diferem das esqueléticas e são específicas do miocárdio (com ressalva: a cTnT pode subir em doenças neuromusculares crônicas e na rabdomiólise por reexpressão em músculo esquelético regenerativo; a cTnI é mais específica nesses casos). Cerca de 5–8% da troponina está livre no citosol (liberada rapidamente após lesão) e o restante ligada ao sarcômero (liberada lentamente à medida que o miócito necrosa, explicando a elevação prolongada por 7–14 dias).</p>
+        <p><b>Ensaios de alta sensibilidade (hs-cTn)</b> detectam troponina em mais de 50% das pessoas saudáveis e têm coeficiente de variação ≤ 10% no <b>percentil 99</b> da população de referência, que é o limite superior de referência (LSR). Os valores são em <b>ng/L</b> (não comparáveis entre fabricantes; nunca compare valores de ensaios diferentes nem de cTnI com cTnT). Alguns ensaios têm pontos de corte <b>específicos por sexo</b> (mulheres com LSR menor). Exemplos aproximados: hs-cTnT (Roche) LSR ~ 14 ng/L; hs-cTnI (Abbott) ~ 26 ng/L (mulheres ~ 16, homens ~ 34); consulte o laboratório do seu serviço.</p>
+        <p><b>Cinética</b>: com ensaios de alta sensibilidade, a troponina sobe em <b>1–3 h</b> após o início da lesão, atinge o pico em 12–48 h (mais precoce e maior com reperfusão bem-sucedida, pelo "washout"), e permanece elevada por 7–10 dias (cTnI) a 10–14 dias (cTnT). Por isso a troponina não serve para identificar <b>reinfarto</b> precoce por valor absoluto: use um aumento &gt; 20% em relação ao valor anterior estável ou em queda.</p>
+        <p><b>Interferências</b>: anticorpos heterófilos e fator reumatoide (falsos positivos, raros), macrotroponina (complexo com imunoglobulina, elevação crônica estável), hemólise (reduz a cTnT em alguns ensaios e eleva a cTnI em outros), biotina em altas doses (falso negativo em ensaios com estreptavidina-biotina: suplementos capilares, tratamento de esclerose múltipla).</p>` },
+
+      { h: '2. Lesão miocárdica e infarto: a 4ª Definição Universal', html: `<ul><li><b>Lesão miocárdica</b>: pelo menos um valor de troponina acima do percentil 99. É <b>aguda</b> se houver subida e/ou queda significativa (variação dinâmica), e <b>crônica</b> se os valores estiverem estáveis (variação &lt; 20%).</li>
+        <li><b>Infarto agudo do miocárdio</b>: lesão miocárdica <b>aguda</b> com evidência clínica de <b>isquemia</b> aguda: sintomas isquêmicos, alterações isquêmicas novas no ECG, ondas Q patológicas novas, nova perda de miocárdio viável ou alteração segmentar nova na imagem compatível com etiologia isquêmica, ou trombo coronário na angiografia ou necropsia.</li></ul>
+        <p><b>Tipos de IAM:</b></p>
+        <ul><li><b>Tipo 1</b>: aterotrombose (ruptura, fissura ou erosão de placa com trombo). Tratamento antitrombótico e estratégia invasiva.</li>
+        <li><b>Tipo 2</b>: desequilíbrio entre oferta e demanda de O₂ sem aterotrombose aguda: taquiarritmias, bradiarritmias graves, hipotensão e choque, hipoxemia, anemia grave, hipertensão grave, espasmo coronário, embolia coronária, dissecção espontânea de coronária, disfunção microvascular. <b>É o tipo mais comum na UTI.</b> Tratamento: corrigir a causa; a coronariografia é individualizada (doença coronária fixa é frequente e piora o prognóstico).</li>
+        <li><b>Tipo 3</b>: morte súbita com sintomas e ECG sugestivos antes de haver troponina disponível.</li>
+        <li><b>Tipos 4 e 5</b>: relacionados à angioplastia (4a: elevação &gt; 5 vezes o percentil 99 em até 48 h com evidência adicional; 4b: trombose de stent; 4c: reestenose) e à cirurgia de revascularização (5: &gt; 10 vezes o percentil 99 com evidência adicional).</li></ul>
+        <p><b>Causas de lesão miocárdica sem IAM</b> (muito frequentes na UTI): <b>sepse e choque séptico</b> (cardiomiopatia séptica, citocinas, hipotensão), <b>TEP</b> (sobrecarga e isquemia de VD: marcador prognóstico), <b>insuficiência cardíaca aguda e crônica</b>, <b>miocardite</b> (incluindo viral, por inibidores de checkpoint, pós-vacinal), <b>Takotsubo</b> (elevação desproporcionalmente pequena em relação à extensa disfunção segmentar), <b>contusão miocárdica</b>, cardioversão e choques do desfibrilador, ablação, <b>insuficiência renal</b> (elevação crônica, especialmente da cTnT; use variação dinâmica), <b>AVC e HSA</b> (descarga catecolaminérgica), cardiotoxicidade (antraciclinas, trastuzumabe, 5-fluorouracil), doenças infiltrativas (amiloidose: elevação crônica), exercício extenuante, rabdomiólise (cTnT), hipotireoidismo, sepse com taquicardia, SDRA, queimaduras, pós-operatório não cardíaco (MINS: lesão miocárdica após cirurgia não cardíaca, associada a mortalidade em 30 dias).</p>
+        <p><b>Prognóstico</b>: qualquer elevação de troponina no paciente crítico (sepse, TEP, pós-operatório, AVC) associa-se a maior mortalidade, independentemente do tipo. Um valor elevado deve motivar a pergunta: <b>o que está lesando o miocárdio e o que muda na conduta?</b></p>` },
+
+      { h: '3. Algoritmos rápidos com troponina de alta sensibilidade', html: `<p>No departamento de emergência e em pacientes com suspeita de SCA (ESC 2023; 2021 AHA/ACC), os algoritmos <b>0/1 h</b> (preferido) ou <b>0/2 h</b> combinam o valor inicial e a variação absoluta, com pontos de corte específicos de cada ensaio (validados para o fabricante):</p>
+        <ul><li><b>Exclusão (rule-out)</b>: troponina inicial muito baixa (abaixo do limite de detecção ou de um ponto de corte muito baixo) em paciente com dor há &gt; 3 h; <b>ou</b> troponina inicial baixa com variação mínima em 1–2 h. Valor preditivo negativo para IAM &gt; 99,5%.</li>
+        <li><b>Inclusão (rule-in)</b>: troponina inicial muito elevada, ou aumento significativo na 1ª–2ª hora. Valor preditivo positivo ~ 70–75% (os demais são, em geral, lesão miocárdica de outras causas).</li>
+        <li><b>Observação</b>: os demais (~ 20–30%): nova troponina em 3 h, escore de risco (HEART, GRACE), ecocardiograma e considerar angio-TC de coronárias.</li>
+        <li>Dor iniciada há menos de 3 h: uma troponina inicial normal não exclui; repita.</li></ul>
+        <p><b>Na UTI</b>, os algoritmos rápidos não foram validados (alta prevalência de elevação crônica e de lesão não isquêmica). Use a <b>variação dinâmica</b> em 3–6 h (aumento relativo &gt; 20% quando o valor basal já é elevado; ou aumento absoluto significativo conforme o ensaio), o contexto clínico, o ECG e o ecocardiograma (alteração segmentar nova) para decidir se há IAM e de que tipo.</p>` },
+
+      { h: '4. CK-MB e mioglobina', html: `<p><b>CK total</b> (homem até ~ 200 U/L; mulher até ~ 170): enzima muscular. Muito elevada em <b>rabdomiólise</b> (&gt; 5 vezes o LSR; risco de LRA geralmente com CK &gt; 5.000–15.000 U/L), também em IAM extenso, convulsões, exercício, trauma, injeções IM, hipotireoidismo, estatinas, síndrome neuroléptica maligna e hipertermia maligna.</p>
+        <p><b>CK-MB</b> (isoenzima predominante no miocárdio, também presente em 1–3% no músculo esquelético): sobe 3–6 h após o IAM, pico em 12–24 h, normaliza em 48–72 h. Foi substituída pela troponina para diagnóstico de IAM (menos sensível e específica). Usos residuais: estimar reinfarto precoce (normaliza mais rápido), quando a troponina de alta sensibilidade não está disponível, e em critérios de IAM periprocedimento em alguns protocolos. A <b>CK-MB massa</b> é preferível à atividade. Na rabdomiólise, a CK-MB sobe em valor absoluto, mas a relação CK-MB/CK total fica &lt; 2–3%.</p>
+        <p><b>Mioglobina</b>: sobe muito cedo (1–2 h), mas é inespecífica (músculo esquelético) e foi abandonada no diagnóstico de IAM. Útil na rabdomiólise (mioglobinúria: fita positiva para sangue sem hemácias), embora a CK seja o marcador padrão.</p>` },
+
+      { h: '5. Peptídeos natriuréticos: BNP e NT-proBNP', html: `<p><b>Biologia.</b> Em resposta ao <b>estiramento</b> e ao aumento da tensão da parede ventricular (sobrecarga de volume ou pressão), os cardiomiócitos produzem o pró-BNP, que é clivado em <b>BNP</b> (biologicamente ativo: natriurese, diurese, vasodilatação, inibição do sistema renina-angiotensina-aldosterona e do simpático) e <b>NT-proBNP</b> (fragmento inativo). O BNP tem meia-vida de ~ 20 min e é degradado pela neprilisina e por receptores de depuração; o NT-proBNP tem meia-vida de 60–120 min e depuração predominantemente renal (por isso é mais afetado pela insuficiência renal e mais estável na amostra).</p>
+        <p><b>Sacubitril-valsartana</b> (inibidor da neprilisina) <b>eleva o BNP</b> (impede sua degradação) e não altera o NT-proBNP: em pacientes em uso, monitore com NT-proBNP.</p>
+        <p><b>Pontos de corte para insuficiência cardíaca aguda (dispneia aguda)</b> (HFA/ESC):</p>
+        <ul><li><b>Exclusão</b>: <b>BNP &lt; 100 pg/mL</b> ou <b>NT-proBNP &lt; 300 pg/mL</b> (valor preditivo negativo &gt; 95%).</li>
+        <li><b>Inclusão (NT-proBNP ajustado à idade)</b>: <b>&gt; 450 pg/mL</b> (&lt; 50 anos), <b>&gt; 900</b> (50–75 anos), <b>&gt; 1.800</b> (&gt; 75 anos). BNP &gt; 400 pg/mL torna a IC provável.</li>
+        <li>Zona cinzenta entre exclusão e inclusão: ecocardiograma e avaliação clínica.</li>
+        <li><b>IC crônica / ambulatorial</b> (sintomas não agudos): BNP &lt; 35 e NT-proBNP &lt; 125 pg/mL tornam a IC improvável.</li></ul>
+        <p><b>Fatores que elevam sem IC</b>: idade avançada, sexo feminino, <b>insuficiência renal</b> (NT-proBNP mais; alguns autores dobram o corte com TFG &lt; 60), <b>FA</b> (eleva ~ 20–30%), <b>sepse e choque séptico</b> (cardiomiopatia séptica, inflamação), <b>TEP</b> e hipertensão pulmonar (estiramento de VD: marcador prognóstico), SDRA, cirrose, hipertireoidismo, anemia, valvopatias, cardiopatia isquêmica sem IC, HSA, quimioterapia cardiotóxica, sacubitril-valsartana (BNP).</p>
+        <p><b>Fatores que reduzem</b>: <b>obesidade</b> (os adipócitos expressam receptores de depuração; IMC &gt; 35 pode reduzir os valores em 30–50%: considere dividir o corte por 2), edema pulmonar "flash" muito precoce (&lt; 1 h), estenose mitral e pericardite constritiva (pouco estiramento ventricular), tamponamento.</p>
+        <p><b>Usos na UTI</b>:</p>
+        <ul><li><b>Diferenciar edema pulmonar cardiogênico de SDRA</b> ou de causas pulmonares: valores baixos tornam a IC improvável; valores muito altos sugerem componente cardiogênico (mas não excluem SDRA; combine com eco e US pulmonar).</li>
+        <li><b>Falha de desmame ventilatório de causa cardíaca</b> (edema pulmonar induzido pelo desmame): aumento do BNP/NT-proBNP durante o teste de respiração espontânea (&gt; 12–20% ou absoluto) sugere disfunção cardíaca como causa (junto com eco e ultrassom pulmonar).</li>
+        <li><b>Estratificação no TEP</b> (componente das categorias de risco AHA/ACC 2026 e ESC) e na sepse (prognóstico).</li>
+        <li><b>Orientar balanço hídrico</b> em pacientes com IC: queda &gt; 30% durante a internação indica boa resposta à descongestão e menor risco de readmissão; valores persistentemente altos na alta indicam pior prognóstico.</li></ul>` },
+
+      { h: '6. Outros marcadores cardiovasculares', html: `<ul><li><b>Copeptina</b> (fragmento da pró-vasopressina): sobe imediatamente no estresse agudo, incluindo IAM; combinada com troponina, permitiu exclusão rápida em alguns protocolos; disponibilidade limitada.</li>
+        <li><b>ST2 solúvel e galectina-3</b>: marcadores de fibrose e remodelamento, prognósticos na IC; uso restrito.</li>
+        <li><b>D-dímero</b>: na dissecção de aorta (ADD-RS 0–1 + D-dímero &lt; 500 torna improvável) e no TEP (capítulo Coagulograma).</li>
+        <li><b>Lactato</b>: no choque cardiogênico, marcador de hipoperfusão e de estágio SCAI.</li>
+        <li><b>Função hepática e renal</b>: hepatite isquêmica e congestão (bilirrubina, transaminases) e síndrome cardiorrenal no choque cardiogênico e na IC grave.</li></ul>` },
+
+      { h: '7. Armadilhas', html: `<p><b>1. Chamar toda troponina elevada de infarto.</b> Diferencie lesão miocárdica (aguda ou crônica) de IAM, e IAM tipo 1 de tipo 2.</p>
+        <p><b>2. Comparar valores de troponina de ensaios ou laboratórios diferentes.</b> Os valores não são intercambiáveis.</p>
+        <p><b>3. Liberar dor torácica com uma troponina normal colhida cedo.</b> Repita conforme o algoritmo e o tempo de dor.</p>
+        <p><b>4. Usar o valor absoluto da troponina para diagnosticar reinfarto.</b> Use aumento &gt; 20% sobre um valor estável ou em queda.</p>
+        <p><b>5. Anticoagular plenamente todo paciente séptico com troponina alta.</b> Lesão tipo 2 ou não isquêmica não se beneficia de terapia antitrombótica e aumenta sangramento.</p>
+        <p><b>6. Ignorar elevação de troponina no TEP ou na sepse.</b> É marcador prognóstico e pode indicar sobrecarga de VD ou disfunção miocárdica.</p>
+        <p><b>7. Esquecer a biotina em suplementos.</b> Pode dar falso negativo em alguns ensaios.</p>
+        <p><b>8. Excluir IC no obeso pelo BNP "normal".</b> Valores menores na obesidade; use eco.</p>
+        <p><b>9. Usar BNP para monitorar paciente em sacubitril-valsartana.</b> O BNP sobe pelo fármaco; use NT-proBNP.</p>
+        <p><b>10. Diagnosticar IC só por NT-proBNP alto na LRA, sepse ou FA.</b> Muitas causas elevam; combine com eco, US pulmonar e clínica.</p>
+        <p><b>11. Pedir CK-MB e mioglobina para diagnosticar IAM quando há troponina de alta sensibilidade.</b> Não acrescentam.</p>` },
+
+      { h: '8. Tabela de referência', html: `<table><tr><th>Item</th><th>Referência e interpretação</th></tr>
+        <tr><td>hs-troponina</td><td>LSR = percentil 99 do ensaio (ex.: hs-cTnT ~ 14 ng/L; hs-cTnI Abbott ~ 16 M / 34 H); sobe em 1–3 h; pico 12–48 h; elevada 7–14 dias</td></tr>
+        <tr><td>Lesão miocárdica</td><td>&gt; percentil 99; aguda se variação dinâmica; crônica se estável (&lt; 20%)</td></tr>
+        <tr><td>IAM</td><td>Lesão aguda + evidência de isquemia (sintomas, ECG, imagem, trombo)</td></tr>
+        <tr><td>Reinfarto</td><td>Aumento &gt; 20% sobre valor estável ou em queda</td></tr>
+        <tr><td>Algoritmos ESC</td><td>0/1 h ou 0/2 h com cortes do ensaio; não validados na UTI</td></tr>
+        <tr><td>CK-MB</td><td>Sobe 3–6 h, normaliza em 48–72 h; relação CK-MB/CK &lt; 2–3% sugere origem muscular</td></tr>
+        <tr><td>CK na rabdomiólise</td><td>&gt; 5 × LSR; risco de LRA &gt; 5.000–15.000 U/L</td></tr>
+        <tr><td>BNP (IC aguda)</td><td>&lt; 100 exclui; &gt; 400 provável</td></tr>
+        <tr><td>NT-proBNP (IC aguda)</td><td>&lt; 300 exclui; &gt; 450 (&lt; 50 a), &gt; 900 (50–75 a), &gt; 1.800 (&gt; 75 a)</td></tr>
+        <tr><td>IC não aguda</td><td>BNP &lt; 35 / NT-proBNP &lt; 125 tornam improvável</td></tr>
+        <tr><td>Ajustes</td><td>Obesidade: valores menores (corte ÷ 2 se IMC &gt; 35); TFG &lt; 60 e FA: maiores; sacubitril: use NT-proBNP</td></tr></table>` },
+    ],
+  },
 ];
