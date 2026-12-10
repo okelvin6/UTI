@@ -1392,4 +1392,131 @@ export const CADERNO = [
         <tr><td>Colecistectomia</td><td>Leve: mesma internação; necrosante: adiar (~ 6 semanas)</td></tr></table>` },
     ],
   },
+  // ======================================================================
+  // PILAR 2 · EXAMES POR HIPÓTESE: CHOQUE INDIFERENCIADO
+  // ======================================================================
+  {
+    id: 'cad-exames-choque', grupo: PILARES[1].grupo, titulo: 'Choque indiferenciado', atualizado: '10/12/2026',
+    ref: 'Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring, ESICM Task Force (Intensive Care Med 2014); Surviving Sepsis Campaign 2026 (Crit Care Med 2026;54:725) e 2021; Vincent JL, De Backer D. Circulatory shock (NEJM 2013); Perera P et al. RUSH exam (Emerg Med Clin N Am 2010); ANDROMEDA-SHOCK (JAMA 2019) e ANDROMEDA-SHOCK-2 (2025); Mallat J et al. (gap venoarterial de CO₂, Ann Intensive Care 2016); Monnet X, Teboul JL (fluidorresponsividade, Crit Care 2016); Levy B (lactato, Curr Opin Crit Care 2006); SCAI SHOCK 2026; AHA/ACC TEP 2026; Marino, The ICU Book, 4ª ed.; Tratado de Medicina Intensiva AMIB.',
+    secoes: [
+      { h: 'Como usar este caderno', html: `<p>O Caderno 2 parte da <b>apresentação clínica</b> e não do diagnóstico: o paciente chega com hipotensão, dispneia, rebaixamento, dor abdominal, febre ou dor torácica, e o médico precisa decidir <b>quais exames pedir, em que ordem, e como interpretá-los</b> para chegar à causa. Cada capítulo traz: a lógica fisiopatológica que orienta a investigação; os <b>exames de rotina</b> que todo paciente com aquela apresentação deve fazer; os <b>exames específicos por hipótese</b>, com o que cada resultado significa; armadilhas de interpretação; e uma tabela de bolso. O manejo detalhado de cada doença está no Caderno 1; os valores de referência e fórmulas, no Caderno 3; a leitura de RX, TC e US, nos Cadernos 4 a 6.</p>
+        <p><b>Choque indiferenciado</b> é o choque cuja causa ainda não foi identificada. É a situação mais comum na sala de emergência e na admissão da UTI, e a investigação precisa ocorrer <b>em paralelo com a ressuscitação</b>, nunca antes dela: os primeiros 15–30 minutos devem produzir, ao mesmo tempo, perfusão restaurada e uma hipótese principal.</p>` },
+
+      { h: '1. Definição e lógica fisiopatológica da investigação', html: `<p><b>Choque</b> é a falência circulatória aguda com oferta de oxigênio inadequada às necessidades dos tecidos, resultando em disóxia celular. A hipotensão (PAS &lt; 90 mmHg, PAM &lt; 65 mmHg ou queda &gt; 40 mmHg da basal) é frequente, mas <b>não obrigatória</b>: o choque pode existir com PA normal (choque "críptico" ou compensado por vasoconstrição intensa), e por isso o diagnóstico se apoia na combinação de três janelas clínicas de hipoperfusão (pele, rins e cérebro) com o <b>lactato elevado</b> (&gt; 2 mmol/L).</p>
+        <p><b>Os quatro mecanismos</b> (classificação de Weil):</p>
+        <ul><li><b>Hipovolêmico:</b> perda de volume (hemorragia, desidratação, perdas para o terceiro espaço). Pré-carga baixa, débito baixo, resistência vascular sistêmica (RVS) alta.</li>
+        <li><b>Cardiogênico:</b> falência da bomba (IAM, miocardite, arritmia, valvopatia aguda). Pré-carga alta, débito baixo, RVS alta.</li>
+        <li><b>Obstrutivo:</b> obstáculo ao enchimento ou ao esvaziamento (TEP maciço, tamponamento, pneumotórax hipertensivo, síndrome compartimental abdominal). Débito baixo; pré-carga do lado obstruído alta e do outro baixa.</li>
+        <li><b>Distributivo:</b> vasodilatação e má distribuição do fluxo (sepse, anafilaxia, neurogênico, insuficiência adrenal, pós-circulação extracorpórea, hepático). RVS baixa, débito normal ou alto após ressuscitação.</li></ul>
+        <p>O choque séptico é o mais comum na UTI (~ 60%), seguido de cardiogênico e hipovolêmico (~ 15–20% cada), e o obstrutivo é o mais raro (~ 2%), mas o mais rapidamente reversível se identificado. <b>Formas mistas</b> são frequentes (sepse com disfunção miocárdica e hipovolemia; cardiogênico com vasoplegia por SIRS).</p>
+        <p><b>Lógica da investigação.</b> A pergunta inicial não é "qual a doença?", mas <b>"qual o mecanismo?"</b>. Ela é respondida por três perguntas hemodinâmicas, que a avaliação clínica e o POCUS respondem em minutos: (1) <b>como está a bomba?</b> (contratilidade de VE e VD, derrame pericárdico); (2) <b>como está o tanque?</b> (volemia: VCI, veias jugulares, perdas visíveis ou ocultas, líquido livre no abdome ou tórax); (3) <b>como estão os canos?</b> (aorta, TVP). A partir do mecanismo, exames específicos confirmam a doença.</p>` },
+
+      { h: '2. Avaliação clínica inicial que orienta os exames', html: `<p><b>Sinais de hipoperfusão (as três janelas).</b> Pele: extremidades frias, pálidas ou moteadas (escore de mottling 0–5, avaliado no joelho), <b>tempo de enchimento capilar (TEC) &gt; 3 s</b> (compressão firme da polpa digital ou da falange distal por 10–15 s, com cronômetro e boa iluminação). Rim: oligúria &lt; 0,5 mL/kg/h. Cérebro: confusão, agitação ou rebaixamento.</p>
+        <p><b>Pistas clínicas por mecanismo:</b></p>
+        <ul><li><b>Extremidades quentes e pulsos amplos, pressão diastólica baixa</b> (PAD &lt; 40, ou índice de choque diastólico FC/PAD &gt; 3): vasodilatação (distributivo). Procure foco infeccioso, exantema, urticária, angioedema, broncoespasmo (anafilaxia), lesão medular com bradicardia (neurogênico).</li>
+        <li><b>Extremidades frias, pulso fino, pressão de pulso estreita</b>: débito baixo (hipovolêmico, cardiogênico ou obstrutivo).</li>
+        <li><b>Jugulares túrgidas</b> com débito baixo: cardiogênico ou obstrutivo. Associadas a estertores: cardiogênico com congestão pulmonar. Com pulmões limpos: obstrutivo (TEP, tamponamento), infarto de VD.</li>
+        <li><b>Jugulares colabadas</b>: hipovolêmico ou distributivo.</li>
+        <li><b>Assimetria de murmúrio vesicular, enfisema subcutâneo, desvio de traqueia</b> em ventilado: pneumotórax hipertensivo.</li>
+        <li><b>Pulso paradoxal</b> (queda da PAS &gt; 10 mmHg na inspiração) e abafamento de bulhas: tamponamento.</li>
+        <li><b>Sopro novo</b>: insuficiência mitral aguda (ruptura de músculo papilar), comunicação interventricular pós-IAM, endocardite.</li>
+        <li><b>Contexto</b>: trauma, cirurgia recente, sangramento exteriorizado, melena (toque retal), vômitos e diarreia, uso de anticoagulante, imobilização ou câncer (TEP), dor torácica, medicamentos (betabloqueador, bloqueador de canal de cálcio, anti-hipertensivos, sedativos), corticoide crônico suspenso (insuficiência adrenal).</li></ul>` },
+
+      { h: '3. Exames de rotina no choque indiferenciado', html: `<p>Devem ser colhidos na primeira hora, idealmente pelo primeiro acesso, sem atrasar o tratamento:</p>
+        <ul><li><b>Lactato arterial ou venoso.</b> &gt; 2 mmol/L define hipoperfusão no contexto de hipotensão (critério de choque séptico do Sepsis-3), &gt; 4 mmol/L indica gravidade e mortalidade alta. Repetir em 2–4 h: o <b>clareamento</b> do lactato (queda ≥ 10–20% em 2 h) é meta de ressuscitação. O lactato venoso periférico e o arterial são intercambiáveis para triagem (venoso ligeiramente maior); se o venoso for normal, o arterial também é.</li>
+        <li><b>Gasometria arterial com eletrólitos</b> (pH, PaCO₂, bicarbonato, BE, ânion gap, Na, K, Cl, Ca iônico, glicose, Hb). Acidose metabólica com AG elevado sugere hiperlactatemia ou outros ácidos (CAD, uremia, intoxicação); hipoxemia orienta para TEP, pneumonia, edema pulmonar.</li>
+        <li><b>Hemograma completo.</b> Hb baixa sugere hemorragia (mas a Hb inicial pode ser normal na perda aguda); leucocitose ou leucopenia com desvio: sepse; plaquetopenia: sepse, CIVD, TIH, microangiopatia.</li>
+        <li><b>Função renal e eletrólitos</b> (ureia, creatinina, Na, K, Mg, fosfato). Ureia desproporcional à creatinina (relação &gt; 40 em mg/dL ou ureia/creatinina &gt; 100 em mg/dL de ureia) sugere hipovolemia ou HDA.</li>
+        <li><b>Função hepática</b> (bilirrubinas, TGO/TGP, albumina): hepatite isquêmica (transaminases &gt; 1.000 em 24–72 h) indica débito muito baixo; colestase sugere foco biliar.</li>
+        <li><b>Coagulograma e fibrinogênio</b> (TP/INR, TTPa): coagulopatia de consumo na sepse e no trauma; uso de anticoagulante.</li>
+        <li><b>Glicemia capilar</b> imediata.</li>
+        <li><b>Troponina de alta sensibilidade.</b> Muito elevada ou com curva ascendente sugere IAM (tipo 1) ou miocardite; elevações modestas são comuns na sepse, no TEP (sinal de sobrecarga de VD e mau prognóstico) e no choque de qualquer causa (lesão miocárdica tipo 2).</li>
+        <li><b>BNP ou NT-proBNP.</b> Normais tornam improvável a causa cardiogênica com congestão; elevados não discriminam bem (sobem na sepse, TEP, LRA, idade).</li>
+        <li><b>Tipagem sanguínea e prova cruzada</b> se houver qualquer suspeita de sangramento.</li>
+        <li><b>Hemoculturas (2 pares)</b> antes do antibiótico, sem atrasá-lo (meta de antibiótico em até 1 h no choque com sepse provável); culturas dirigidas ao foco.</li>
+        <li><b>Beta-hCG</b> em mulheres em idade fértil (gravidez ectópica rota).</li>
+        <li><b>ECG de 12 derivações</b> em até 10 min: supradesnível de ST (IAM com oclusão, incluindo V4R para VD), arritmias (taquicardias ou bradicardias como causa do choque), padrão de sobrecarga de VD (S1Q3T3, BRD novo, inversão de T em V1–V4: TEP), baixa voltagem e alternância elétrica (tamponamento), alterações de K, QT longo e QRS largo (intoxicações).</li>
+        <li><b>RX de tórax</b> no leito: congestão, pneumonia, pneumotórax, alargamento de mediastino, posição de dispositivos.</li>
+        <li><b>POCUS (protocolo RUSH)</b>: o exame mais útil da primeira hora (ver seção 4 e Caderno 6).</li></ul>` },
+
+      { h: '4. POCUS: o protocolo RUSH', html: `<p>O <b>RUSH</b> (Rapid Ultrasound in Shock and Hypotension) organiza o US à beira do leito nas três perguntas do choque. Leva 5–10 minutos, pode ser repetido a cada intervenção, e em estudos aumentou a acurácia diagnóstica inicial de cerca de 50% para 80% ou mais.</p>
+        <p><b>1. A bomba (coração):</b></p>
+        <ul><li><b>Derrame pericárdico</b> com colapso diastólico de AD (sístole) ou de VD (diástole) e VCI pletórica: <b>tamponamento</b>.</li>
+        <li><b>Contratilidade de VE</b> estimada visualmente (hiperdinâmica, normal, reduzida, muito reduzida) e pela excursão do folheto anterior da mitral (distância E-septo &gt; 7–10 mm sugere FE baixa): VE muito reduzido sugere <b>cardiogênico</b>; hiperdinâmico com câmaras pequenas ("kissing walls") sugere <b>hipovolemia</b> ou <b>vasoplegia</b>.</li>
+        <li><b>VD dilatado</b> (relação VD/VE &gt; 1 no apical 4 câmaras), septo retificado (sinal do "D" no eixo curto), sinal de McConnell, TAPSE &lt; 16 mm: <b>sobrecarga de VD</b> (TEP, infarto de VD, hipertensão pulmonar descompensada, ventilação com pressões altas).</li></ul>
+        <p><b>2. O tanque (volemia e perdas):</b></p>
+        <ul><li><b>VCI</b> subcostal: diâmetro &lt; 1–1,5 cm com colapso &gt; 50% na respiração espontânea sugere pré-carga baixa; VCI &gt; 2,1–2,5 cm sem variação sugere pressão de AD alta (cardiogênico, obstrutivo, hipervolemia), mas não exclui fluidorresponsividade. A VCI isolada é preditor fraco de resposta a volume.</li>
+        <li><b>FAST/e-FAST</b>: líquido livre no abdome (Morison, esplenorrenal, pelve) indica hemoperitônio no trauma ou ectópica rota, ou ascite; derrame pleural; hemotórax.</li>
+        <li><b>US pulmonar</b>: perfil A bilateral (linhas A, deslizamento presente) com choque sugere hipovolêmico, distributivo ou TEP; perfil B difuso (múltiplas linhas B) sugere edema pulmonar cardiogênico; <b>ausência de deslizamento com ponto pulmonar</b> confirma pneumotórax.</li></ul>
+        <p><b>3. Os canos (vasos):</b></p>
+        <ul><li><b>Aorta abdominal</b> &gt; 3 cm: aneurisma (ruptura com choque e dor lombar ou abdominal); <b>flap intimal</b> na aorta torácica ou abdominal: dissecção; raiz aórtica &gt; 4 cm no paraesternal longo sugere dissecção tipo A.</li>
+        <li><b>Compressão venosa em dois pontos</b> (femoral comum e poplítea): veia não compressível indica <b>TVP</b>, e no choque com VD dilatado torna o TEP muito provável.</li></ul>
+        <p><b>Leitura integrada:</b> VE hipercinético + VCI colabada + pulmões limpos = hipovolêmico (procure sangramento) ou distributivo (procure foco; se VCI cheia após volume e VE hipercinético, vasoplegia). VE ruim + VCI cheia + linhas B = cardiogênico. VD grande + VCI cheia + pulmão A + TVP = TEP. Derrame com colapso de câmaras = tamponamento. Sem deslizamento pleural + VCI cheia = pneumotórax hipertensivo.</p>` },
+
+      { h: '5. Exames específicos por hipótese', html: `<p><b>Choque séptico.</b></p>
+        <ul><li>Hemoculturas (2 pares de sítios diferentes, 20 mL cada em adultos), urocultura, cultura de secreção traqueal (aspirado traqueal ou lavado broncoalveolar se ventilado), culturas de sítio (abscesso, líquido pleural, ascítico, liquor), ponta de cateter só se suspeita de infecção de cateter (com hemocultura pareada periférica e pelo cateter: tempo diferencial de positividade &gt; 2 h sugere infecção do cateter).</li>
+        <li>Painéis moleculares rápidos (PCR multiplex de hemocultura positiva, painel respiratório incluindo influenza, SARS-CoV-2 e VSR), antígenos urinários de pneumococo e <i>Legionella</i> na pneumonia grave.</li>
+        <li><b>Procalcitonina</b>: valor seriado ajuda a suspender antibiótico (queda ≥ 80% do pico ou &lt; 0,5 ng/mL), mas não deve ser usada isoladamente para decidir <b>iniciar</b> antibiótico no choque (SSC). PCR é inespecífica.</li>
+        <li>Imagem do foco: RX de tórax, US abdominal (vias biliares, abscessos, hidronefrose), <b>TC</b> de tórax, abdome e pelve quando o foco é desconhecido (após estabilização), ecocardiograma para endocardite.</li>
+        <li>SOFA-2 (disfunções orgânicas) com bilirrubina, plaquetas, creatinina, P/F, Glasgow e vasopressor (calculadora no app).</li></ul>
+        <p><b>Choque hipovolêmico/hemorrágico.</b></p>
+        <ul><li>Hb e Ht seriados (a cada 1–2 h na hemorragia ativa), tipagem e prova cruzada, coagulograma, fibrinogênio, plaquetas, Ca iônico (cai com transfusão maciça), lactato e déficit de base (BE &lt; −6 indica choque grave no trauma).</li>
+        <li><b>Testes viscoelásticos</b> (ROTEM, TEG) se disponíveis, para guiar plasma, crioprecipitado, plaquetas e antifibrinolítico.</li>
+        <li>Localizar a fonte: e-FAST, RX de tórax e pelve no trauma, <b>angio-TC</b> se estável o suficiente; toque retal e EDA na suspeita de HDA; US transvaginal e beta-hCG na ectópica; TC de abdome no retroperitônio (anticoagulados, pós-procedimento femoral).</li>
+        <li>Na hipovolemia não hemorrágica: ureia/creatinina, Na, K, Cl, gasometria (alcalose metabólica hipoclorêmica nos vômitos; acidose hiperclorêmica na diarreia), Na urinário &lt; 20 e fração de excreção de Na &lt; 1% (fora de diuréticos), osmolaridade urinária alta.</li></ul>
+        <p><b>Choque cardiogênico.</b></p>
+        <ul><li><b>ECG seriado</b> e <b>troponina</b> seriada (0 e 1–3 h); cineangiocoronariografia de emergência no IAM com supra ou com choque.</li>
+        <li><b>Ecocardiograma</b> completo: FE, mobilidade segmentar, VD, valvas (insuficiência mitral aguda, estenose aórtica crítica), complicações mecânicas (CIV, ruptura de parede livre, pseudoaneurisma), derrame.</li>
+        <li>BNP/NT-proBNP, lactato seriado, função hepática e renal (hipoperfusão de órgãos), <b>SvcO₂</b> (&lt; 60–65% sugere débito insuficiente), gap venoarterial de CO₂.</li>
+        <li>Na miocardite suspeita: RM cardíaca quando estável, e biópsia endomiocárdica nas formas fulminantes.</li>
+        <li><b>Cateter de artéria pulmonar</b> para fenotipagem (débito, PCP, PAD, índice de potência cardíaca, PAPi) no choque cardiogênico grave ou refratário, sobretudo com suporte mecânico (SCAI): estágios A a E.</li>
+        <li>Eletrólitos (K, Mg) e TSH em arritmias; níveis de digoxina e de betabloqueadores/bloqueadores de canal de cálcio em intoxicações.</li></ul>
+        <p><b>Choque obstrutivo.</b></p>
+        <ul><li><b>TEP:</b> no paciente instável, o <b>ecocardiograma</b> à beira do leito mostrando sobrecarga de VD (com ou sem TVP no US) é suficiente para tratar se a angio-TC não for segura; <b>angio-TC de tórax</b> quando possível. D-dímero só é útil para excluir em baixa probabilidade (não no choque). Troponina e BNP estratificam (categorias AHA 2026).</li>
+        <li><b>Tamponamento:</b> ecocardiograma (derrame com colapso de câmaras, VCI pletórica, variação respiratória do fluxo mitral &gt; 25%). Após pericardiocentese: análise do líquido (citologia, bioquímica, cultura, ADA para tuberculose).</li>
+        <li><b>Pneumotórax hipertensivo:</b> diagnóstico <b>clínico e por US</b>; não esperar RX para descomprimir.</li>
+        <li><b>Síndrome compartimental abdominal:</b> pressão intravesical &gt; 20 mmHg com disfunção orgânica nova.</li>
+        <li>Outras: auto-PEEP grave em ventilado (pausa expiratória), dissecção de aorta com tamponamento (angio-TC, ETE).</li></ul>
+        <p><b>Choque distributivo não séptico.</b></p>
+        <ul><li><b>Anafilaxia:</b> diagnóstico clínico; <b>triptase sérica</b> colhida entre 30 min e 2 h do início (e uma basal após 24 h) confirma retrospectivamente (triptase aguda &gt; 1,2 × basal + 2 ng/mL).</li>
+        <li><b>Insuficiência adrenal:</b> cortisol aleatório no choque (&lt; 10 mcg/dL sugere insuficiência; interpretar com cautela pela queda da globulina ligadora), ACTH; não atrasar hidrocortisona 100 mg EV se suspeita (colher antes). Na, K (hiponatremia e hipercalemia na primária), glicose.</li>
+        <li><b>Neurogênico:</b> TC/RM de coluna (lesão acima de T6), exame neurológico (hipotensão com bradicardia e pele quente).</li>
+        <li><b>Intoxicações:</b> toxicológico, nível sérico (paracetamol, salicilato, lítio, digoxina), gap osmolar (álcoois tóxicos), ECG.</li>
+        <li><b>Tireotoxicose ou mixedema</b> (TSH, T4 livre), <b>síndrome de liberação de citocinas</b> (pós-CAR-T, ferritina, IL-6), <b>hepático</b> (insuficiência hepática aguda), <b>pós-circulação extracorpórea</b>.</li></ul>` },
+
+      { h: '6. Perfusão e monitorização da resposta', html: `<p><b>Lactato.</b> A hiperlactatemia no choque resulta de glicólise aeróbia acelerada por estímulo adrenérgico (beta-2 na musculatura), de metabolismo anaeróbio por hipóxia tecidual e da redução da depuração hepática. Por isso o lactato pode estar alto sem hipóxia (adrenalina, salbutamol, metformina, linezolida, propofol, insuficiência hepática, deficiência de tiamina, neoplasias, convulsões) e normalizar lentamente mesmo com perfusão restaurada. Use-o como <b>tendência</b>, junto com a clínica.</p>
+        <p><b>Tempo de enchimento capilar.</b> O ANDROMEDA-SHOCK (2019) mostrou que guiar a ressuscitação pelo TEC (normalizar ≤ 3 s, reavaliado a cada 30 min) foi pelo menos tão bom quanto pelo lactato, com menos disfunção orgânica e sinal de menor mortalidade; o ANDROMEDA-SHOCK-2 (2025) testou ressuscitação individualizada pelo fenótipo do TEC com melhora do desfecho hierárquico. O TEC responde em minutos, o lactato em horas.</p>
+        <p><b>SvcO₂</b> (saturação venosa central, colhida do cateter na veia cava superior). Reflete o equilíbrio entre oferta e consumo de O₂. &lt; 65–70% indica oferta insuficiente (débito baixo, anemia, hipoxemia) ou consumo alto (febre, dor, tremor): orienta volume, inotrópico ou transfusão. <b>Normal ou alta (&gt; 80%)</b> não garante perfusão adequada: ocorre na sepse com shunt microcirculatório e extração prejudicada, e é sinal de mau prognóstico.</p>
+        <p><b>Gap venoarterial de CO₂ (Pcv-aCO₂ ou ΔPCO₂)</b>: PCO₂ venosa central − PaCO₂ arterial, colhidas simultaneamente. Normal ≤ 6 mmHg. <b>&gt; 6 mmHg indica fluxo (débito cardíaco) insuficiente</b> para remover o CO₂ tecidual, mesmo com SvcO₂ normal: sugere ainda haver espaço para aumentar o débito. A <b>relação ΔPCO₂/C(a-v)O₂</b> &gt; 1,4 sugere metabolismo anaeróbio. Fórmulas no Caderno 3.</p>
+        <p><b>Fluidorresponsividade</b> (antes de cada bolus depois do inicial): elevação passiva das pernas com medida do débito (VTI aórtico ao eco: aumento ≥ 10–15%), variação da pressão de pulso &gt; 12–13% (só em ventilado controlado, ritmo sinusal, VC ≥ 8 mL/kg, sem esforço), teste de minibolus (100–250 mL com VTI), teste de oclusão expiratória. A PVC isolada não prediz resposta.</p>
+        <p><b>Débito cardíaco:</b> VTI da via de saída do VE ao eco (normal 18–22 cm; &lt; 15 cm sugere débito baixo), monitores de análise do contorno de pulso, termodiluição transpulmonar (PiCCO, com água extravascular pulmonar) e cateter de artéria pulmonar nos casos complexos.</p>` },
+
+      { h: '7. Armadilhas de interpretação', html: `<p><b>1. Exigir hipotensão para diagnosticar choque.</b> Hipoperfusão com PA normal (lactato alto, TEC prolongado, oligúria) já é choque.</p>
+        <p><b>2. Esperar exames para iniciar a ressuscitação e o antibiótico.</b> A investigação corre em paralelo.</p>
+        <p><b>3. Atribuir todo lactato alto a hipoperfusão.</b> Adrenalina, salbutamol, metformina, insuficiência hepática e convulsão elevam o lactato. Correlacione com TEC e clínica.</p>
+        <p><b>4. Achar que Hb normal exclui hemorragia.</b> A Hb cai só após hemodiluição. Clínica e fonte.</p>
+        <p><b>5. Usar PVC ou VCI isolada para decidir volume.</b> São preditores fracos. Use testes dinâmicos.</p>
+        <p><b>6. Interpretar troponina elevada como IAM no choque séptico ou no TEP.</b> Lesão tipo 2 é comum. ECG, curva e eco.</p>
+        <p><b>7. Interpretar SvcO₂ normal como perfusão adequada.</b> Na sepse a extração pode estar comprometida. Veja gap de CO₂, lactato e TEC.</p>
+        <p><b>8. Pedir D-dímero no choque para "excluir TEP".</b> Estará elevado por várias causas. No instável, eco à beira do leito.</p>
+        <p><b>9. Mandar o paciente instável para a TC.</b> POCUS primeiro; TC só quando estável o suficiente ou com equipe e suporte completos.</p>
+        <p><b>10. Esquecer causas raras e reversíveis.</b> Insuficiência adrenal, intoxicação, tamponamento, pneumotórax, anafilaxia, gravidez ectópica.</p>
+        <p><b>11. Fechar o diagnóstico em um mecanismo só.</b> Os choques mistos são comuns: reavalie com POCUS após cada intervenção.</p>
+        <p><b>12. Colher hemocultura só de cateter.</b> Aumenta contaminação. Pelo menos um par periférico.</p>` },
+
+      { h: '8. Tabela de bolso', html: `<table><tr><th>Hipótese</th><th>Exames que confirmam ou orientam</th></tr>
+        <tr><td>Todos (rotina)</td><td>Lactato seriado, gasometria, hemograma, ureia/creatinina, eletrólitos, função hepática, coagulograma, glicemia, troponina, BNP, tipagem, hemoculturas, beta-hCG, ECG, RX de tórax, POCUS (RUSH)</td></tr>
+        <tr><td>Séptico</td><td>Hemoculturas 2 pares, culturas do foco, painéis moleculares, procalcitonina seriada, imagem do foco (US, TC), SOFA-2</td></tr>
+        <tr><td>Hemorrágico</td><td>Hb seriada, tipagem, coagulograma, fibrinogênio, Ca iônico, BE, ROTEM/TEG, e-FAST, angio-TC, EDA</td></tr>
+        <tr><td>Hipovolêmico não hemorrágico</td><td>Ureia/creatinina, eletrólitos, gasometria, Na urinário, FENa</td></tr>
+        <tr><td>Cardiogênico</td><td>ECG, troponina seriada, eco completo, BNP, SvcO₂, ΔPCO₂, cateterismo, cateter de artéria pulmonar</td></tr>
+        <tr><td>TEP</td><td>Eco à beira (VD), US de compressão venosa, angio-TC se estável, troponina e BNP (estratificação)</td></tr>
+        <tr><td>Tamponamento</td><td>Eco (derrame + colapso de câmaras + VCI pletórica); análise do líquido</td></tr>
+        <tr><td>Pneumotórax</td><td>Clínico + US (sem deslizamento, ponto pulmonar)</td></tr>
+        <tr><td>Anafilaxia</td><td>Clínico; triptase entre 30 min e 2 h</td></tr>
+        <tr><td>Insuficiência adrenal</td><td>Cortisol + ACTH antes da hidrocortisona; Na, K, glicose</td></tr>
+        <tr><td>Intoxicação</td><td>Toxicológico, níveis séricos, gap osmolar, ECG</td></tr>
+        <tr><td>Metas de perfusão</td><td>PAM ≥ 65; TEC ≤ 3 s; lactato em queda (≥ 10–20% em 2 h); diurese ≥ 0,5 mL/kg/h; SvcO₂ ≥ 70%; ΔPCO₂ ≤ 6</td></tr></table>` },
+    ],
+  },
 ];
